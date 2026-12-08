@@ -4,6 +4,19 @@ Project decisions and verification evidence, newest entry first. Nothing counts 
 
 ---
 
+## 2026-12-07: owner saw the fix on his phone; the hand-off documents moved to build 104
+
+- **Owner:** "It opens the scanner?" (2026-12-07), in answer to "On build 104, what does 'Scan the tag' open on your phone: the new Scan screen, or something else?". Read as: the new Scan screen opens, which is the fix working on a real phone. The question mark is his; he was told that this is the expected result.
+- **Not confirmed in his words:** that Android's app settings show `1.0-test.104`, that Wi-Fi was off, that the camera then read the printed tag, and that More no longer lists "Classic screens". These are now the tick boxes of step 3 in his steps.
+- **Client quick start, build 104:** the copy with the real address is `.preview/test-build-104/InScan-Quick-Start.pdf` (untracked, 3 pages), made from the build 96 one. Changes, made the same way in the public copy `docs/quick-start/quick-start.html`: build 96 to 104 and the file name; a PIN is "4 digits" (was "4 to 8", which the phone's keypad cannot take); a setup code "works once and runs out after a while" (was "within 24 hours", no longer always true); and, in the older-app tip, what to do when the phone says "App not installed" (remove the old one first), which is what happened on the owner's phone.
+- **Owner's steps, build 104:** `.preview/owner-steps/InScan-Your-Steps-Build-104.pdf` and `your-steps.html` (untracked; they name the home network). Link and guide path point at build 104; step 5 makes week-long codes (`setup-code 168`); step 3 lists what is still to tick; the message to paste says codes last a week. The build 96 PDF is left in place; the earlier `your-steps.html` is kept in `.exile/2026-12-07_113025/`.
+- **Checked:** every page of both documents measured in headless Edge after the edits: content ends above the footer on all six pages (the first pass ran over on three pages, because pages clip silently, and was cut back). Both PDFs are 3 pages. A full-length screenshot of each was read. The public copy has no address in it.
+- **Trap met:** these guides use fixed-height pages with `overflow: hidden`, so text added to a full page disappears without any error. Measure each page (bottom of the last block against the top of the footer) after every edit; the page count alone does not show it.
+- **Not done:** the branch `fix/checkin-scan-handoff` is still not merged and has no pull request; the notes of release `test-104` still say the file "is being checked on a phone now"; releases `test-96` (has the bug, by code reading) and `test-103` are still listed.
+- **Rollback:** the documents are untracked files; the earlier steps file is in `.exile/2026-12-07_113025/`. `git checkout -- docs/quick-start/quick-start.html` restores the public guide.
+
+---
+
 ## 2026-11-26: setup codes can be made to last longer than 24 hours (server console only)
 
 - **Owner:** "Is it always and only a 24hr timer? Or can we make it longer?" then "Yes add the option for a longer lasting code" (2026-11-26). Before this the 24 hours was fixed in `Auth.kt`, with no setting.
