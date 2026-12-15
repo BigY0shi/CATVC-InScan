@@ -6,6 +6,10 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# ci-output/<job> branches get each run's logs and screenshots (scripts/ci-publish-output.sh).
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -29,13 +33,24 @@ jobs:
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36.1" > /dev/null
 
       - name: Shared rules and shop server tests
-        run: ./gradlew :core:test :server:test --no-daemon
+        run: mkdir -p ci-out && ./gradlew :core:jvmTest :server:test --no-daemon 2>&1 | tee ci-out/1-core-server.log
 
       - name: App unit tests
-        run: ./gradlew :app:testDebugUnitTest --no-daemon
+        run: ./gradlew :app:testDebugUnitTest --no-daemon --continue 2>&1 | tee ci-out/2-app-tests.log
 
       - name: Build debug APK and shop server package
-        run: ./gradlew assembleDebug :server:distZip --no-daemon
+        run: ./gradlew assembleDebug :server:distZip --no-daemon 2>&1 | tee ci-out/3-assemble.log
+
+      - name: Publish logs to ci-output/android
+        if: always() && github.event_name != 'pull_request' || always() && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p ci-out/test-results
+          for d in app/build/test-results core/build/test-results server/build/test-results; do
+            [ -d "$d" ] && cp -R "$d" "ci-out/test-results/$(echo "$d" | cut -d/ -f1)" || true
+          done
+          ./scripts/ci-publish-output.sh android ci-out
 
       - uses: actions/upload-artifact@v4
         with:
@@ -73,3 +88,63 @@ jobs:
           name: inscan-test-apk
           path: inscan-test-*.apk
           if-no-files-found: error
+
+  # The iOS app: shared Compose screens in a SwiftUI shell, built for the Simulator, installed and
+  # opened on an iPhone and an iPad, with a screenshot of each in ci-output/ios.
+  ios:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Shared rules on iOS
+        run: mkdir -p ci-out && ./gradlew :core:iosSimulatorArm64Test --no-daemon 2>&1 | tee ci-out/1-core-ios.log
+
+      - name: Build the shared framework for the Simulator
+        run: ./gradlew :shared:linkDebugFrameworkIosSimulatorArm64 --no-daemon --continue 2>&1 | tee ci-out/2-shared-ios.log
+
+      - name: Build the iOS app for the Simulator
+        run: |
+          cd iosApp && xcodegen generate && cd ..
+          xcodebuild -project iosApp/InScan.xcodeproj -scheme InScan -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build/ios CODE_SIGNING_ALLOWED=NO build 2>&1 | tee ci-out/3-xcodebuild.log | grep -E "error|warning: unable|BUILD (SUCCEEDED|FAILED)" || true
+          test -d build/ios/Build/Products/Debug-iphonesimulator/InScan.app
+
+      - name: Open it on an iPhone and an iPad in the Simulator
+        run: |
+          app=build/ios/Build/Products/Debug-iphonesimulator/InScan.app
+          pick() { xcrun simctl list devices available | grep -E "^ +$1" | head -1 | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/'; }
+          for kind in iPhone iPad; do
+            id=$(pick "$kind")
+            echo "$kind: $id"
+            xcrun simctl boot "$id" || true
+            xcrun simctl bootstatus "$id" -b
+            xcrun simctl install "$id" "$app"
+            xcrun simctl launch "$id" com.countryatv.inscan | tee -a ci-out/4-launch.log
+            sleep 25
+            xcrun simctl io "$id" screenshot "ci-out/$kind.png"
+            # Still running after 25 s, i.e. it didn't crash on start.
+            xcrun simctl spawn "$id" launchctl list | grep -i inscan | tee -a ci-out/4-launch.log
+            xcrun simctl spawn "$id" log show --last 2m --predicate 'process == "InScan"' --style compact > "ci-out/$kind-log.txt" 2>&1 || true
+            xcrun simctl shutdown "$id" || true
+          done
+
+      - name: Publish logs and screenshots to ci-output/ios
+        if: always() && github.event_name != 'pull_request' || always() && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p ci-out/crashes
+          cp ~/Library/Logs/DiagnosticReports/InScan* ci-out/crashes/ 2>/dev/null || true
+          cp -R shared/build/reports ci-out/shared-reports 2>/dev/null || true
+          ./scripts/ci-publish-output.sh ios ci-out

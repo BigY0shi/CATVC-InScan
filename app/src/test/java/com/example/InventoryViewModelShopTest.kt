@@ -4,6 +4,10 @@ import android.app.Application
 import android.os.Looper
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.AppDatabase
+import com.example.data.MIGRATION_2_3
+import com.example.data.MIGRATION_3_4
+import com.example.data.getDatabase
+import com.example.data.resetForTests
 import com.example.data.InventoryListing
 import com.example.data.InventoryViewModel
 import kotlinx.coroutines.async

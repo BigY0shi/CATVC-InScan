@@ -35,7 +35,7 @@ import com.countryatv.core.LabelContent
 import com.countryatv.core.LabelSpec
 import com.countryatv.core.UnitType
 import com.example.data.ShopUnitEntity
-import com.example.label.LabelRenderer
+import com.example.platform.LabelRenderer
 import com.example.ui.checkin.CheckInActions
 import com.example.ui.checkin.CheckInDraft
 import com.example.ui.checkin.CheckInScreen
@@ -80,9 +80,9 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import java.time.LocalDate
-import java.time.ZoneId
-import java.time.ZonedDateTime
+import com.example.time.LocalDate
+import com.example.time.ZoneId
+import com.example.time.ZonedDateTime
 
 // Check in a unit and Print the tag against the mockup (prototypes/checkin.html), same frame and
 // content. Signed in as Dale (Employee): no names on cards (D-H4). Everything here is a test fixture.

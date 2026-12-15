@@ -17,7 +17,7 @@ import androidx.compose.ui.test.performClick
 import com.countryatv.core.LabelSpec
 import com.countryatv.core.UnitStatus
 import com.example.data.ShopUnitEntity
-import com.example.label.LabelRenderer
+import com.example.platform.LabelRenderer
 import com.example.ui.inscan.InScanTheme
 import com.example.ui.inscan.Palette
 import com.example.ui.shell.InBottomBar
@@ -42,7 +42,7 @@ import com.example.ui.stock.matchUnit
 import com.example.ui.stock.statusActions
 import com.example.ui.stock.stockCard
 import com.example.ui.stock.stockView
-import com.example.label.LabelShare
+import com.example.platform.LabelShare
 import com.github.takahirom.roborazzi.captureRoboImage
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -54,9 +54,9 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import java.time.Instant
-import java.time.ZoneId
-import java.time.ZonedDateTime
+import com.example.time.Instant
+import com.example.time.ZoneId
+import com.example.time.ZonedDateTime
 
 // The Stock tab, the search sheet and the unit screen against the locked mockup
 // (prototypes/stock.html): same frame, same content where the phone's copy can carry it.

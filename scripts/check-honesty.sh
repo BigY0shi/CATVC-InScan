@@ -2,7 +2,7 @@
 # Fails if production code contains patterns that fake data, hide errors, or show developer jargon.
 # Owner rules: nothing fails silently, no fabricated state, no dev jargon on screen.
 set -u
-SRC="app/src/main core/src/main server/src/main"
+SRC="app/src/main core/src/commonMain core/src/jvmMain core/src/iosMain shared/src/commonMain shared/src/androidMain shared/src/iosMain server/src/main"
 fail=0
 check() {
   local pattern="$1" why="$2"

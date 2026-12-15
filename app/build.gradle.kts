@@ -3,7 +3,6 @@ import com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesS
 plugins {
   alias(libs.plugins.android.application)
   alias(libs.plugins.kotlin.compose)
-  alias(libs.plugins.google.devtools.ksp)
   alias(libs.plugins.roborazzi)
   alias(libs.plugins.google.services)
 }
@@ -60,11 +59,6 @@ android {
   sourceSets { getByName("debug").assets.directories.add("$projectDir/schemas") }
 }
 
-ksp {
-  // Room writes each schema version here so migrations can be written and tested against it.
-  arg("room.schemaLocation", "$projectDir/schemas")
-}
-
 googleServices {
   missingGoogleServicesStrategy = MissingGoogleServicesStrategy.WARN
 }
@@ -74,6 +68,8 @@ googleServices {
 // This makes it easy to add them back in the future if needed.
 dependencies {
   implementation(project(":core"))
+  // The screens, storage and shop connection, shared with the iOS app.
+  implementation(project(":shared"))
   implementation(platform(libs.androidx.compose.bom))
   implementation(platform(libs.firebase.bom))
   implementation(libs.accompanist.permissions)
@@ -131,6 +127,4 @@ dependencies {
   androidTestImplementation(libs.androidx.runner)
   debugImplementation(libs.androidx.compose.ui.test.manifest)
   debugImplementation(libs.androidx.compose.ui.tooling)
-  "ksp"(libs.androidx.room.compiler)
-  "ksp"(libs.moshi.kotlin.codegen)
 }

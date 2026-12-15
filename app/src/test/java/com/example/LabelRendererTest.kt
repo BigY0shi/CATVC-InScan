@@ -6,7 +6,7 @@ import com.countryatv.core.ItemId
 import com.countryatv.core.LabelContent
 import com.countryatv.core.LabelPayload
 import com.countryatv.core.LabelSpec
-import com.example.label.LabelRenderer
+import com.example.platform.LabelRenderer
 import com.google.zxing.BinaryBitmap
 import com.google.zxing.RGBLuminanceSource
 import com.google.zxing.common.HybridBinarizer

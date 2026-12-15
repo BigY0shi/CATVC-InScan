@@ -13,7 +13,8 @@ import com.example.shop.ShopClient
 import com.example.shop.ShopResult
 import com.example.shop.ShopSync
 import kotlinx.coroutines.runBlocking
-import okhttp3.OkHttpClient
+import io.ktor.client.engine.okhttp.OkHttp
+import com.example.platform.AndroidSettings
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -40,7 +41,7 @@ class ShopSyncTest {
         var offline = false
         // When set, the next request reaches the server but the answer is lost on the way back.
         var loseNextAnswer = false
-        private val http = OkHttpClient.Builder().addInterceptor { chain ->
+        private val http = ShopClient.httpOn(OkHttp.create { addInterceptor { chain ->
             if (offline) throw IOException("no signal")
             val response = chain.proceed(chain.request())
             if (loseNextAnswer) {
@@ -49,10 +50,10 @@ class ShopSyncTest {
                 throw IOException("connection dropped")
             }
             response
-        }.build()
+        } })
         val db: AppDatabase = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java).allowMainThreadQueries().build()
             .also { phoneDbs += it }
-        val client = ShopClient(context, http, allowPlainHttp = true, prefsName = "test_$name")
+        val client = ShopClient(AndroidSettings(context, "test_$name"), allowPlainHttp = true, http = http)
         val sync = ShopSync(db.shopDao(), client)
 
         fun signIn(employee: String, pin: String) = runBlocking {

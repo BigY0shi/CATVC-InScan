@@ -1,0 +1,53 @@
+# The iOS app: a thin SwiftUI shell around the shared Compose screens (shared/, framework
+# InScanShared). Generate the Xcode project with `xcodegen generate` in this folder (CI does).
+name: InScan
+options:
+  bundleIdPrefix: com.countryatv
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+targets:
+  InScan:
+    type: application
+    platform: iOS
+    sources:
+      - path: iosApp
+      # The same bundled fonts as Android (SIL OFL), copied flat into the app bundle.
+      - path: ../shared/src/androidMain/res/font
+        buildPhase: resources
+    preBuildScripts:
+      - name: Build the shared Kotlin framework
+        basedOnDependencyAnalysis: false
+        script: |
+          cd "$SRCROOT/.."
+          ./gradlew :shared:embedAndSignAppleFrameworkForXcode
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.countryatv.inscan
+        PRODUCT_NAME: InScan
+        TARGETED_DEVICE_FAMILY: "1,2"
+        FRAMEWORK_SEARCH_PATHS: "$(inherited) $(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"
+        OTHER_LDFLAGS: "$(inherited) -framework InScanShared"
+        GENERATE_INFOPLIST_FILE: NO
+    info:
+      path: iosApp/Info.plist
+      properties:
+        CFBundleDisplayName: InScan
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSCameraUsageDescription: InScan uses the camera to read unit tags and VIN barcodes. It's only on while a scan screen is open.
+        UILaunchScreen: {}
+        UIStatusBarStyle: UIStatusBarStyleLightContent
+        UIViewControllerBasedStatusBarAppearance: false
+        CADisableMinimumFrameDurationOnPhone: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
