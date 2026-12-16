@@ -90,12 +90,10 @@ dependencies {
   add("kspIosSimulatorArm64", libs.androidx.room.compiler)
 }
 
-// Ktor's OkHttp engine would pull OkHttp 5.5, whose Android library needs compileSdk 37. Hold it at
-// 5.3 until the app moves to compileSdk 37.
-dependencies {
-  constraints {
-    add("androidMainImplementation", "com.squareup.okhttp3:okhttp") { version { strictly("5.3.2") } }
-    add("androidMainImplementation", "com.squareup.okhttp3:okhttp-android") { version { strictly("5.3.2") } }
-    add("androidMainImplementation", "com.squareup.okhttp3:logging-interceptor") { version { strictly("5.3.2") } }
+// Ktor's OkHttp engine would pull OkHttp 5.5, whose Android library needs compileSdk 37. Hold every
+// OkHttp artifact at 5.3 until the app moves to compileSdk 37.
+configurations.configureEach {
+  resolutionStrategy.eachDependency {
+    if (requested.group == "com.squareup.okhttp3") useVersion("5.3.2")
   }
 }
