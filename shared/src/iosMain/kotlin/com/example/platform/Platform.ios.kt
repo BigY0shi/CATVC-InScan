@@ -57,6 +57,7 @@ import platform.UIKit.UIApplicationWillResignActiveNotification
 import platform.UIKit.UINotificationFeedbackGenerator
 import platform.UIKit.UINotificationFeedbackType
 import platform.UIKit.UIViewController
+import platform.UIKit.popoverPresentationController
 import platform.darwin.dispatch_async
 import platform.darwin.dispatch_get_main_queue
 
@@ -118,7 +119,7 @@ actual fun rememberAnnouncer(): (String) -> Unit = remember {
 
 @Composable
 actual fun rememberHaptics(): (Haptic) -> Unit = remember {
-    val generator = UINotificationFeedbackGenerator()
+    val generator = UINotificationFeedbackGenerator();
     { h: Haptic ->
         generator.notificationOccurred(
             if (h == Haptic.CONFIRM) UINotificationFeedbackType.UINotificationFeedbackTypeSuccess
@@ -235,7 +236,7 @@ private fun present(items: List<Any>, done: (Boolean) -> Unit): Boolean {
     sheet.popoverPresentationController?.let { pop ->
         pop.sourceView = top.view
         top.view.bounds.useContents { pop.sourceRect = CGRectMake(size.width / 2, size.height / 2, 1.0, 1.0) }
-        pop.permittedArrowDirections = 0u
+        pop.permittedArrowDirections = 0uL
     }
     top.presentViewController(sheet, animated = true, completion = null)
     return true

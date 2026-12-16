@@ -13,7 +13,10 @@ import com.example.shop.ShopSync
 import com.example.ui.home.unitName
 import com.example.ui.inscan.look
 import com.example.ui.inscan.statusOf
-import org.json.JSONObject
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.jsonObject
 import com.example.time.Instant
 import com.example.time.LocalDate
 import com.example.time.ZoneId
@@ -98,7 +101,7 @@ fun eventRow(e: HistoryEvent, zone: ZoneId): EventRow {
 
 // Days, newest first: "Today", "Yesterday", "Wed 28 Oct" (spoken in full).
 fun daySections(rows: List<Pair<LocalDate, EventRow>>, today: LocalDate): List<DaySection> =
-    rows.groupBy({ it.first }, { it.second }).toSortedMap(compareByDescending { it }).map { (d, list) ->
+    rows.groupBy({ it.first }, { it.second }).entries.sortedByDescending { it.key }.map { (d, list) ->
         val heading = when (d) { today -> "Today"; today.minusDays(1) -> "Yesterday"; else -> shortDay(d) }
         val spoken = when (d) { today -> "Today, ${fullDay(d)}"; today.minusDays(1) -> "Yesterday, ${fullDay(d)}"; else -> fullDay(d) }
         DaySection(heading, spoken, list)
@@ -141,8 +144,13 @@ fun queuedRow(entry: OutboxEntry, units: List<ShopUnitEntity>, zone: ZoneId): Ev
     val unit = units.firstOrNull { it.id == entry.itemId }
     val name = unit?.let(::unitName) ?: "Unit ${ItemId.shortForm(entry.itemId)}"
     val short = ItemId.shortForm(entry.itemId)
-    val p = runCatching { JSONObject(entry.payloadJson) }.getOrNull()
-    fun str(k: String) = p?.optString(k)?.takeIf { p.has(k) && !p.isNull(k) }
+    val p = runCatching { Json.parseToJsonElement(entry.payloadJson).jsonObject }.getOrNull()
+    // As org.json's optString: a string's text, any other value written out; nothing for null or missing.
+    fun str(k: String): String? = when (val v = p?.get(k)) {
+        null, JsonNull -> null
+        is JsonPrimitive -> v.content
+        else -> v.toString()
+    }
     val (icon, action, note) = when (entry.kind) {
         ShopSync.KIND_CREATE -> Triple(EventIcon.CHECKED_IN, "Checked in", null)
         ShopSync.KIND_TAG_PRINT -> if (str("reprintReason").isNullOrBlank()) Triple(EventIcon.PRINT, "Printed the tag", null)
