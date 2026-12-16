@@ -117,6 +117,9 @@ dependencies {
   // Sync tests run the real shop server in-process and check what it stored.
   testImplementation(project(":server"))
   testImplementation(libs.ktor.server.cio)
+  // ShopSyncTest builds the shop client on OkHttp with a "lose signal" switch.
+  testImplementation(libs.ktor.client.core)
+  testImplementation(libs.ktor.client.okhttp)
   testImplementation(libs.roborazzi)
   testImplementation(libs.roborazzi.compose)
   testImplementation(libs.roborazzi.junit.rule)
