@@ -199,6 +199,21 @@ fun Application.inscanServer(db: Database, clock: Clock = Clock.systemUTC()) {
             val caller = call.caller()
             call.respond(units.changeStatus(call.parameters["id"].orEmpty(), call.receive<StatusChange>(), caller))
         }
+        // The shop's sales agreement with this unit's details filled in (docs/sales-agreement.md).
+        // Every opening is recorded, so Reports can show which units had paperwork started.
+        get("/units/{id}/sales-agreement") {
+            val caller = call.caller()
+            val unit = units.get(call.parameters["id"].orEmpty())
+            val pdf = SalesAgreement.render(SalesAgreement.fillFor(unit, caller.displayName, java.time.LocalDate.now(clock.withZone(settings.zone()))))
+            db.transaction { c ->
+                audit(c, clock, caller.employeeId, caller.deviceId, "unit.sales_agreement", "unit", unit.id, null, null)
+            }
+            val name = "sales-agreement-" + listOfNotNull(unit.year?.toString(), unit.make, unit.model)
+                .joinToString("-").replace(Regex("[^A-Za-z0-9-]+"), "-").trim('-') + ".pdf"
+            call.response.header(HttpHeaders.ContentDisposition,
+                ContentDisposition.Inline.withParameter(ContentDisposition.Parameters.FileName, name).toString())
+            call.respondBytes(pdf, ContentType.Application.Pdf)
+        }
         get("/units/{id}/tags") {
             call.caller()
             call.respond(tags.forUnit(call.parameters["id"].orEmpty()))

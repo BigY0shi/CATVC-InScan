@@ -21,6 +21,7 @@ dependencies {
   implementation(libs.ktor.server.status.pages)
   implementation(libs.ktor.serialization.kotlinx.json)
   implementation(libs.sqlite.jdbc)
+  implementation(libs.pdfbox)
   implementation(libs.logback.classic)
   testImplementation(libs.ktor.server.test.host)
   testImplementation(libs.ktor.client.content.negotiation)
