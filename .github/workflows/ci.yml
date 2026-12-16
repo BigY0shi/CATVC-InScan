@@ -35,7 +35,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
 
       - name: Install Android platform 36.1
-        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36.1" > /dev/null
+        run: (yes || true) | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36.1" > /dev/null
 
       - name: Shared rules and shop server tests
         run: mkdir -p ci-out && ./gradlew :core:jvmTest :server:test --no-daemon 2>&1 | tee ci-out/1-core-server.log
