@@ -195,60 +195,6 @@ private fun SignInForm(viewModel: ShopModel, onUseDifferentServer: () -> Unit) {
     TextButton(onClick = onUseDifferentServer) { Text("Connect to a different shop system", color = CountryAmber) }
 }
 
-// One line per thing the employee should know about the shop system. Nothing shown when all is well.
-
-// One line per thing the employee should know about the shop system. Nothing shown when all is well.
-@Composable
-fun ShopStatusBanner(viewModel: ShopModel, onOpenAttention: () -> Unit, onOpenUpload: () -> Unit) {
-    val outbox by viewModel.outbox.collectAsState()
-    val problem by viewModel.syncProblem.collectAsState()
-    val legacy by viewModel.legacyRows.collectAsState()
-    val waiting = outbox.count { it.state == OutboxEntry.STATE_PENDING }
-    val attention = outbox.count { it.state == OutboxEntry.STATE_NEEDS_ATTENTION }
-    val notUploaded = legacy.count { it.queuedAs == null }
-
-    Column(modifier = Modifier.fillMaxWidth()) {
-        if (problem != null) {
-            BannerRow(
-                text = if (waiting > 0) "Shop system offline — $waiting ${if (waiting == 1) "change" else "changes"} waiting on this phone. $problem"
-                else "Shop system offline. $problem",
-                color = CountryAmber, action = "Try now", onClick = { viewModel.syncSoon() }, tag = "banner_offline"
-            )
-        } else if (waiting > 0) {
-            BannerRow("Sending $waiting ${if (waiting == 1) "change" else "changes"} to the shop system…", MutedBone, null, null, "banner_sending")
-        }
-        if (attention > 0) {
-            BannerRow(
-                "$attention ${if (attention == 1) "change needs" else "changes need"} your attention — the shop system didn't accept ${if (attention == 1) "it" else "them"}.",
-                SmoothRed, "Review", onOpenAttention, "banner_attention"
-            )
-        }
-        if (notUploaded > 0) {
-            BannerRow(
-                "$notUploaded ${if (notUploaded == 1) "item" else "items"} from before the shop system ${if (notUploaded == 1) "is" else "are"} only on this phone.",
-                CountryOrange, "Upload", onOpenUpload, "banner_upload"
-            )
-        }
-    }
-}
-
-@Composable
-private fun BannerRow(text: String, color: androidx.compose.ui.graphics.Color, action: String?, onClick: (() -> Unit)?, tag: String) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(color.copy(alpha = 0.18f))
-            .let { if (onClick != null) it.clickable(onClick = onClick) else it }
-            .padding(horizontal = 12.dp, vertical = 8.dp)
-            .testTag(tag),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        Text(text, color = BoneWhite, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
-        if (action != null) Text(action, color = color, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodySmall)
-    }
-}
-
 @Composable
 fun NeedsAttentionDialog(viewModel: ShopModel, onDismiss: () -> Unit) {
     val outbox by viewModel.outbox.collectAsState()

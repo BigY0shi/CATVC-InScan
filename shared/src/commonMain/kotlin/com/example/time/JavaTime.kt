@@ -33,6 +33,9 @@ fun String.lowercase(locale: Locale): String = lowercase()
 @Suppress("UNUSED_PARAMETER")
 fun Char.titlecase(locale: Locale): String = titlecase()
 
+@Suppress("UNUSED_PARAMETER")
+fun Char.lowercase(locale: Locale): String = lowercase()
+
 enum class TextStyle { FULL, SHORT, NARROW }
 
 enum class DayOfWeek {

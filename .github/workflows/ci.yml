@@ -10,6 +10,11 @@ on:
 permissions:
   contents: write
 
+# Explicit bash runs steps with pipefail, so a failing Gradle run piped through tee still fails the step.
+defaults:
+  run:
+    shell: bash
+
 jobs:
   build:
     runs-on: ubuntu-latest
