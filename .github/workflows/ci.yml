@@ -122,7 +122,7 @@ jobs:
           cd iosApp && xcodegen generate && cd ..
           xcodebuild -project iosApp/InScan.xcodeproj -scheme InScan -configuration Debug \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
-            -derivedDataPath build/ios CODE_SIGNING_ALLOWED=NO build 2>&1 | tee ci-out/3-xcodebuild.log | grep -E "error|warning: unable|BUILD (SUCCEEDED|FAILED)" || true
+            -derivedDataPath build/ios ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build 2>&1 | tee ci-out/3-xcodebuild.log | grep -E "error|warning: unable|BUILD (SUCCEEDED|FAILED)" || true
           test -d build/ios/Build/Products/Debug-iphonesimulator/InScan.app
 
       - name: Open it on an iPhone and an iPad in the Simulator
