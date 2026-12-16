@@ -108,6 +108,14 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
+      # Compose Multiplatform 1.11 links against the iOS 26 SDK, so the newest Xcode 26 on the image.
+      - name: Select Xcode 26
+        run: |
+          xc=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+          echo "Using $xc"
+          sudo xcode-select -s "$xc/Contents/Developer"
+          xcodebuild -version
+
       - name: Install XcodeGen
         run: brew install xcodegen
 
@@ -120,10 +128,14 @@ jobs:
       - name: Build the iOS app for the Simulator
         run: |
           cd iosApp && xcodegen generate && cd ..
+          set +e
           xcodebuild -project iosApp/InScan.xcodeproj -scheme InScan -configuration Debug \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
-            -derivedDataPath build/ios ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build 2>&1 | tee ci-out/3-xcodebuild.log | grep -E "error|warning: unable|BUILD (SUCCEEDED|FAILED)" || true
-          test -d build/ios/Build/Products/Debug-iphonesimulator/InScan.app
+            -derivedDataPath build/ios ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build > ci-out/3-xcodebuild.log 2>&1
+          status=$?
+          set -e
+          grep -E "error:|BUILD (SUCCEEDED|FAILED)" ci-out/3-xcodebuild.log || true
+          exit $status
 
       - name: Open it on an iPhone and an iPad in the Simulator
         run: |
