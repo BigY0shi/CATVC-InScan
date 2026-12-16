@@ -113,7 +113,7 @@ fun MainScreen(
             viewModel.consumeNotice()
         }
     }
-    if (showAttention) NeedsAttentionDialog(viewModel, onDismiss = { showAttention = false })
+    if (showAttention) NeedsAttentionDialog(viewModel.shop, onDismiss = { showAttention = false })
     LabelSheet(viewModel, onShowMessage = { msg -> scope.launch { snackbarHostState.showSnackbar(msg) } })
     if (showUpload) {
         UploadFromPhoneDialog(

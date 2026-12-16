@@ -749,7 +749,7 @@ class InventoryViewModel(application: Application) : AndroidViewModel(applicatio
         vin = vin.orEmpty(),
         price = priceCents / 100.0,
         notes = notes,
-        scanTimestamp = Instant.parse(updatedAt).toEpochMilli(),
+        scanTimestamp = java.time.Instant.parse(updatedAt).toEpochMilli(),
         status = UnitStatus.entries.firstOrNull { it.name == status }?.label ?: status
     )
 
