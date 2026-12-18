@@ -22,8 +22,8 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Test
-import java.time.LocalDate
-import java.time.ZoneId
+import com.example.time.LocalDate
+import com.example.time.ZoneId
 
 // The words and ranges the Reports and My history screens show (reports spec §3 to §5, my-history §2).
 class ReportsModelTest {

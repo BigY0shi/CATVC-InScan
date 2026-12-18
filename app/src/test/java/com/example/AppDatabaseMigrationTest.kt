@@ -3,6 +3,10 @@ package com.example
 import androidx.room.testing.MigrationTestHelper
 import androidx.test.platform.app.InstrumentationRegistry
 import com.example.data.AppDatabase
+import com.example.data.MIGRATION_2_3
+import com.example.data.MIGRATION_3_4
+import com.example.data.getDatabase
+import com.example.data.resetForTests
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test

@@ -63,6 +63,7 @@ import com.example.data.InventoryViewModel
 import com.example.data.CustomDocument
 import com.example.data.DocumentZone
 import com.example.ui.theme.*
+import com.example.platform.CameraPreviewScanner
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.isGranted
 import com.google.accompanist.permissions.rememberPermissionState
@@ -83,7 +84,7 @@ fun MainScreen(
     // Nothing else is usable until this phone is connected to the shop system and someone signs in.
     val connection by viewModel.connection.collectAsState()
     if (!connection.enrolled || connection.signedInAs == null) {
-        ShopGate(viewModel, modifier)
+        ShopGate(viewModel.shop, modifier)
         return
     }
 
@@ -112,7 +113,7 @@ fun MainScreen(
             viewModel.consumeNotice()
         }
     }
-    if (showAttention) NeedsAttentionDialog(viewModel, onDismiss = { showAttention = false })
+    if (showAttention) NeedsAttentionDialog(viewModel.shop, onDismiss = { showAttention = false })
     LabelSheet(viewModel, onShowMessage = { msg -> scope.launch { snackbarHostState.showSnackbar(msg) } })
     if (showUpload) {
         UploadFromPhoneDialog(

@@ -16,7 +16,8 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.room.withTransaction
 import com.example.shop.ConnectionState
-import com.example.label.LabelSettings
+import com.example.platform.androidSettingsFactory
+import com.example.shop.ShopModel
 import com.example.shop.ItemEdits
 import com.example.shop.LegacyPlan
 import com.example.shop.NewUnit
@@ -31,16 +32,54 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import java.time.Instant
 
 class InventoryViewModel(application: Application) : AndroidViewModel(application) {
-    private val database = AppDatabase.getDatabase(application)
+    // The shop side (connection, sync, check-in, scan, reports) is shared with iOS: ShopModel. The
+    // rebuilt screens take it directly; this view model owns it and keeps the earlier screens' state.
+    val shop = ShopModel(
+        AppDatabase.getDatabase(application), androidSettingsFactory(application),
+        allowPlainHttp = com.example.BuildConfig.DEBUG, scope = viewModelScope,
+    )
+    private val database = shop.database
     private val repository = BarcodeRepository(database.barcodeDao())
     private val dealerProfileStore = DealerProfileStore(application)
-    private val shopDao = database.shopDao()
-    private val shop = ShopClient(application)
-    private val sync = ShopSync(shopDao, shop)
-    private val labelSettings = LabelSettings(application)
+    private val shopDao = shop.dao
+    private val sync = shop.sync
+    private val shopUnits get() = shop.shopUnits
+    private val _notice get() = shop.mutableNotice
+
+    // Delegated to ShopModel for the earlier screens.
+    val connection get() = shop.connection
+    val reports get() = shop.reports
+    val units get() = shop.units
+    val lastSyncedAt get() = shop.lastSyncedAt
+    val outbox get() = shop.outbox
+    val syncProblem get() = shop.syncProblem
+    val notice get() = shop.notice
+    val labelSpec get() = shop.labelSpec
+    fun consumeNotice() = shop.consumeNotice()
+    fun addressProblem(url: String) = shop.addressProblem(url)
+    suspend fun connect(serverUrl: String, setupCode: String, phoneLabel: String) = shop.connect(serverUrl, setupCode, phoneLabel)
+    suspend fun employeeNames() = shop.employeeNames()
+    suspend fun signIn(name: String, pin: String) = shop.signIn(name, pin)
+    suspend fun trySignIn(name: String, pin: String) = shop.trySignIn(name, pin)
+    fun signOut() = shop.signOut()
+    fun syncSoon() = shop.syncSoon()
+    suspend fun runSync() = shop.runSync()
+    fun itemName(itemId: String) = shop.itemName(itemId)
+    fun retryChange(entry: OutboxEntry) = shop.retryChange(entry)
+    fun retryWithVinMatchingFrame(entry: OutboxEntry) = shop.retryWithVinMatchingFrame(entry)
+    fun discardChange(entry: OutboxEntry) = shop.discardChange(entry)
+    fun saveLabelSpec(spec: LabelSpec) = shop.saveLabelSpec(spec)
+    fun labelContentFor(unit: ShopUnitEntity) = shop.labelContentFor(unit)
+    fun recordLabelShared(unit: ShopUnitEntity, reprintReason: String) = shop.recordLabelShared(unit, reprintReason)
+    suspend fun unitWithVin(vin: String) = shop.unitWithVin(vin)
+    suspend fun lookUpVin(vin: String) = shop.lookUpVin(vin)
+    suspend fun checkIn(unit: NewUnit) = shop.checkIn(unit)
+    suspend fun refreshUnit(id: String) = shop.refreshUnit(id)
+    fun changeStatus(unitId: String, next: UnitStatus, reason: String = "") = shop.changeStatus(unitId, next, reason)
+    suspend fun lookUpForScan(raw: String) = shop.lookUpForScan(raw)
+    suspend fun moveToInStock(unitId: String, tagPayload: String) = shop.moveToInStock(unitId, tagPayload)
 
     private val _dealerProfile = MutableStateFlow(dealerProfileStore.load())
     val dealerProfile: StateFlow<DealerProfile> = _dealerProfile.asStateFlow()
@@ -53,117 +92,12 @@ class InventoryViewModel(application: Application) : AndroidViewModel(applicatio
     val allMappings: StateFlow<List<BarcodeMapping>> = repository.allMappings
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
-    // ---- Shop system: connection, sync, and this phone's copy of the inventory ----
-
-    val connection: StateFlow<ConnectionState> = shop.state
-
-    // Reports and My history read straight from the shop system (online only, D-RS3). The client
-    // still holds the tokens; screens only get these calls.
-    val reports: com.example.shop.ReportsApi get() = shop
-
-    private val shopUnits: StateFlow<List<ShopUnitEntity>> = shopDao.units()
-        .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
-
-    // This phone's copy of the shop's units, for the rebuilt screens (Home, Stock, Scan).
-    val units: StateFlow<List<ShopUnitEntity>> = shopUnits
-
-    // When this phone last both sent and received from the shop system. Null until the first
-    // round that reached it. Home's status strip shows it ("Up to date at 2:14 pm").
-    private val _lastSyncedAt = MutableStateFlow<java.time.Instant?>(null)
-    val lastSyncedAt: StateFlow<java.time.Instant?> = _lastSyncedAt.asStateFlow()
-
     // The listing file now shows the shop system's items (this phone's copy). Retired items are gone
     // from the shop floor, so they're not listed. The screens keep using InventoryListing; its id is
     // the item's small local number and its "barcode" is the item's shop-system ID.
     val allListings: StateFlow<List<InventoryListing>> = shopUnits
         .map { units -> units.filter { it.status != UnitStatus.RETIRED.name }.map { it.toListing() } }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-
-    val outbox: StateFlow<List<OutboxEntry>> = shopDao.outboxFlow()
-        .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
-
-    // Why the last attempt to reach the shop system stopped (no signal, needs sign-in). Null when it worked.
-    private val _syncProblem = MutableStateFlow<String?>(null)
-    val syncProblem: StateFlow<String?> = _syncProblem.asStateFlow()
-
-    // A one-off message for the employee (shown once, then cleared with consumeNotice).
-    private val _notice = MutableStateFlow<String?>(null)
-    val notice: StateFlow<String?> = _notice.asStateFlow()
-    fun consumeNotice() { _notice.value = null }
-
-    fun addressProblem(url: String): String? = shop.problemWithAddress(url)
-
-    // Returns null when this phone is now set up, otherwise what went wrong in plain words.
-    suspend fun connect(serverUrl: String, setupCode: String, phoneLabel: String): String? =
-        when (val r = shop.enroll(serverUrl, setupCode, phoneLabel)) {
-            is ShopResult.Ok -> null
-            is ShopResult.Refused -> r.message
-            is ShopResult.NotSignedIn -> r.message
-            is ShopResult.Unreachable -> r.message
-        }
-
-    suspend fun employeeNames(): ShopResult<List<String>> = shop.employeeNames()
-
-    suspend fun signIn(name: String, pin: String): String? =
-        when (val r = shop.signIn(name, pin)) {
-            is ShopResult.Ok -> { syncSoon(); null }
-            is ShopResult.Refused -> r.message
-            is ShopResult.NotSignedIn -> r.message
-            is ShopResult.Unreachable -> r.message
-        }
-
-    // The sign-in gate needs the shop system's own answer (wrong PIN, locked, unreachable) to pick
-    // its screen, not just the message.
-    suspend fun trySignIn(name: String, pin: String): ShopResult<Unit> =
-        shop.signIn(name, pin).also { if (it is ShopResult.Ok) syncSoon() }
-
-    fun signOut() = shop.signOut()
-
-    fun syncSoon() {
-        viewModelScope.launch { runSync() }
-    }
-
-    // One round: send what's waiting, oldest first, then fetch the shop system's latest copy.
-    suspend fun runSync() {
-        if (!connection.value.enrolled || connection.value.signedInAs == null) return
-        val report = sync.syncNow()
-        _syncProblem.value = report.stoppedBecause
-        if (report.stoppedBecause == null) _lastSyncedAt.value = java.time.Instant.now()
-        if (report.overlapped.isNotEmpty()) {
-            _notice.value = "Someone else changed ${report.overlapped.size} of these items just before you. " +
-                "Your change was saved on top of theirs; the earlier details are kept in the shop's history."
-        }
-    }
-
-    // ---- Changes the shop system refused ----
-
-    fun itemName(itemId: String): String =
-        shopUnits.value.firstOrNull { it.id == itemId }?.let { listOfNotNull(it.year?.toString(), it.make, it.model).joinToString(" ") }
-            ?: itemId
-
-    fun retryChange(entry: OutboxEntry) {
-        viewModelScope.launch { sync.retry(entry); runSync() }
-    }
-
-    // For a VIN that fails the check-digit test: the employee looked at the frame and it matches.
-    fun retryWithVinMatchingFrame(entry: OutboxEntry) {
-        viewModelScope.launch {
-            val unit = sync.newUnitIn(entry)
-            val edits = sync.editsIn(entry)
-            when {
-                unit != null -> sync.retry(entry, correctedUnit = unit.copy(vinFrameVerified = true))
-                edits != null -> sync.retry(entry, correctedEdits = edits.copy(vinFrameVerified = true))
-                else -> sync.retry(entry)
-            }
-            runSync()
-        }
-    }
-
-    // Only from an explicit "Throw this change away" button, after the employee confirmed.
-    fun discardChange(entry: OutboxEntry) {
-        viewModelScope.launch { sync.discard(entry) }
-    }
-
     // ---- Items logged on this phone before the shop system ----
 
     data class LegacyRow(val old: InventoryListing, val plan: LegacyPlan, val queuedAs: String?)
@@ -376,104 +310,11 @@ class InventoryViewModel(application: Application) : AndroidViewModel(applicatio
     private val _labelItem = MutableStateFlow<ShopUnitEntity?>(null)
     val labelItem: StateFlow<ShopUnitEntity?> = _labelItem.asStateFlow()
 
-    private val _labelSpec = MutableStateFlow(labelSettings.load())
-    val labelSpec: StateFlow<LabelSpec> = _labelSpec.asStateFlow()
-
-    fun saveLabelSpec(spec: LabelSpec) {
-        labelSettings.save(spec)
-        _labelSpec.value = labelSettings.load()
-    }
-
     fun openLabelSheet(itemId: String) {
         viewModelScope.launch { _labelItem.value = shopDao.unit(itemId) }
     }
 
     fun closeLabelSheet() { _labelItem.value = null }
-
-    fun labelContentFor(unit: ShopUnitEntity) = LabelContent(
-        id = unit.id, make = unit.make, model = unit.model, subModel = unit.subModel,
-        year = unit.year?.toString().orEmpty(), color = unit.color, unitType = unit.unitType, vin = unit.vin.orEmpty()
-    )
-
-    // The label image went to another app to print. Recorded as "shared": the confirm-scan, not
-    // this, is the proof a readable label is on the box.
-    fun recordLabelShared(unit: ShopUnitEntity, reprintReason: String) {
-        viewModelScope.launch {
-            sync.logTagPrinted(unit.id, LabelPayload.encode(labelContentFor(unit)), printedVia = "shared", reprintReason = reprintReason)
-            runSync()
-        }
-    }
-
-    // ---- Check in a unit (ui/checkin) ----
-
-    // The unit on this phone that already has this VIN or serial, if any.
-    suspend fun unitWithVin(vin: String): ShopUnitEntity? = shopDao.unitByVin(vin)
-
-    sealed class VinLookup {
-        data class Found(val make: String?, val model: String?, val year: String?, val bodyClass: String?) : VinLookup()
-        object Nothing : VinLookup()
-        object Offline : VinLookup()
-        object Failed : VinLookup()
-    }
-
-    // The NHTSA vPIC lookup on its own: it returns what came back and touches no form fields, so
-    // the check-in flow decides what to fill (empty fields only).
-    suspend fun lookUpVin(vin: String): VinLookup = try {
-        val d = com.example.network.NhtsaClient.decodeVinDetails(vin)
-        fun clean(s: String?) = s?.trim()?.takeIf { it.isNotEmpty() && !it.equals("Not Applicable", ignoreCase = true) && it != "0" }
-        val make = clean(d?.make)?.lowercase()?.split(" ")?.joinToString(" ") { w -> w.replaceFirstChar { it.titlecase() } }
-        if (d == null || (make == null && clean(d.model) == null && clean(d.modelYear) == null)) VinLookup.Nothing
-        else VinLookup.Found(make, clean(d.model), clean(d.modelYear), clean(d.bodyClass))
-    } catch (e: java.io.IOException) {
-        VinLookup.Offline
-    } catch (e: Exception) {
-        android.util.Log.w("InventoryViewModel", "VIN lookup answered with something unexpected", e)
-        VinLookup.Failed
-    }
-
-    sealed class CheckInSave {
-        data class Saved(val unit: ShopUnitEntity) : CheckInSave()
-        data class Duplicate(val unit: ShopUnitEntity) : CheckInSave()
-    }
-
-    // Saves a new unit as Incoming and queues it to send, in one transaction; works offline.
-    // Idempotent on the unit ID made when the flow opened, so a double tap or a restored screen
-    // can't make two units. Duplicates are checked one last time here.
-    suspend fun checkIn(unit: NewUnit): CheckInSave {
-        shopDao.unit(unit.id)?.let { return CheckInSave.Saved(it) }
-        val vin = unit.vin?.let { Vin.normalize(it) }?.takeIf { it.isNotEmpty() }
-        if (vin != null) shopDao.unitByVin(vin)?.takeIf { it.id != unit.id }?.let { return CheckInSave.Duplicate(it) }
-        val saved = database.withTransaction { sync.logNew(unit) }
-        syncSoon()
-        return CheckInSave.Saved(saved)
-    }
-
-    // ---- The unit screen (stock/{unitId}) ----
-
-    // Opening a unit always asks the shop system for its latest copy. Returns null when it answered
-    // (or simply doesn't know the unit), otherwise why it couldn't be checked, in plain words.
-    suspend fun refreshUnit(id: String): String? = when (val r = sync.findOnServer(id)) {
-        is ShopResult.Ok -> null
-        is ShopResult.Refused -> if (r.code == "ITEM_NOT_FOUND") null else r.message
-        is ShopResult.NotSignedIn -> r.message
-        is ShopResult.Unreachable -> r.message
-    }
-
-    // Only from an explicit, labelled button on the unit screen. Follows the shop's status rules
-    // (UnitStatus.canMoveTo); the change is saved on this phone first and sent when it can be.
-    fun changeStatus(unitId: String, next: UnitStatus, reason: String = "") {
-        viewModelScope.launch {
-            val unit = shopDao.unit(unitId) ?: return@launch
-            val current = UnitStatus.entries.firstOrNull { it.name == unit.status } ?: return@launch
-            if (!current.canMoveTo(next)) {
-                _notice.value = "This unit is ${current.label.lowercase()}, so it can't move to ${next.label.lowercase()}."
-                return@launch
-            }
-            sync.logStatus(unitId, next, reason.trim())
-            _notice.value = "${itemName(unitId)} is now ${next.label.lowercase()}."
-            runSync()
-        }
-    }
 
     // Only from the explicit "Label reads — move to In Stock" button after scanning the label.
     fun confirmScannedLabel() {
@@ -485,69 +326,6 @@ class InventoryViewModel(application: Application) : AndroidViewModel(applicatio
             clearScan()
             runSync()
         }
-    }
-
-    // ---- Scan screen (scan-pin-ui-spec.md section 2) ----
-
-    // Looks up what was read: this phone's copy first (our QR tag, an item ID, the 8-character tag
-    // ID with O/I/L read as 0/1, or a VIN), then the shop system. Unlike onBarcodeScanned it
-    // touches no form state.
-    suspend fun lookUpForScan(raw: String): ScanLookup {
-        val code = raw.trim()
-        val tag = LabelPayload.decode(code)
-        when (val onPhone = sync.matchOnPhone(code)) {
-            is ShopSync.PhoneMatch.ShortIdClash -> return ScanLookup.ShortIdClash
-            is ShopSync.PhoneMatch.Found -> {
-                var unit = onPhone.unit
-                var online = true
-                // Online, refresh first, so a unit someone already moved or sold shows that instead.
-                if (unit.status == UnitStatus.INCOMING.name) {
-                    when (val r = sync.findOnServer(unit.id)) {
-                        is ShopResult.Ok -> unit = r.value
-                        is ShopResult.NotSignedIn -> return ScanLookup.NeedsSignIn
-                        is ShopResult.Unreachable -> online = false
-                        is ShopResult.Refused -> online = false
-                    }
-                }
-                return found(unit, tag, code, online)
-            }
-            is ShopSync.PhoneMatch.NotFound -> Unit
-        }
-        return when (val r = sync.findOnServer(code)) {
-            is ShopResult.Ok -> found(r.value, tag, code, online = true)
-            is ShopResult.NotSignedIn -> ScanLookup.NeedsSignIn
-            is ShopResult.Unreachable -> if (tag != null) ScanLookup.TagOnly(tag) else ScanLookup.Unreachable
-            is ShopResult.Refused -> when {
-                r.code == "SHORT_ID_AMBIGUOUS" -> ScanLookup.ShortIdClash
-                tag != null -> ScanLookup.TagOnly(tag)
-                else -> ScanLookup.NotFound
-            }
-        }
-    }
-
-    private fun found(unit: ShopUnitEntity, tag: LabelContent?, code: String, online: Boolean): ScanLookup.Found {
-        val ours = tag != null && tag.id == unit.id
-        val printed = labelContentFor(unit)
-        fun same(a: String, b: String) = a.trim().equals(b.trim(), ignoreCase = true)
-        val outOfDate = ours && tag != null && !(same(tag.make, printed.make) && same(tag.model, printed.model) &&
-            same(tag.subModel, printed.subModel) && same(tag.year, printed.year) && same(tag.color, printed.color) &&
-            same(tag.unitType, printed.unitType) && same(tag.vin, printed.vin))
-        return ScanLookup.Found(unit, tagPayload = if (ours) code else null, tagOutOfDate = outOfDate, checkedOnline = online)
-    }
-
-    // Move to In stock, only from a read tag. Queued once: a second tap (or a second read of the
-    // same tag) while a confirm is still waiting adds nothing. Then one send-and-fetch round.
-    suspend fun moveToInStock(unitId: String, tagPayload: String): MoveResult {
-        val waiting = shopDao.outbox().any { it.itemId == unitId && it.kind == ShopSync.KIND_TAG_CONFIRM && it.state == OutboxEntry.STATE_PENDING }
-        if (!waiting) sync.logTagConfirmed(unitId, tagPayload)
-        runSync()
-        val unit = shopDao.unit(unitId) ?: error("No item $unitId on this phone")
-        val mine = shopDao.outbox().filter { it.itemId == unitId && it.kind == ShopSync.KIND_TAG_CONFIRM }
-        mine.firstOrNull { it.state == OutboxEntry.STATE_NEEDS_ATTENTION }?.let {
-            return MoveResult.Refused(unit, it.problemMessage ?: "The shop system didn't accept it.")
-        }
-        val stillIncoming = shopDao.allUnitsOnce().count { it.status == UnitStatus.INCOMING.name }
-        return MoveResult.Moved(unit, sent = mine.isEmpty(), stillIncoming = stillIncoming)
     }
 
     // Active listing for Sales Preparation
@@ -971,7 +749,7 @@ class InventoryViewModel(application: Application) : AndroidViewModel(applicatio
         vin = vin.orEmpty(),
         price = priceCents / 100.0,
         notes = notes,
-        scanTimestamp = Instant.parse(updatedAt).toEpochMilli(),
+        scanTimestamp = java.time.Instant.parse(updatedAt).toEpochMilli(),
         status = UnitStatus.entries.firstOrNull { it.name == status }?.label ?: status
     )
 

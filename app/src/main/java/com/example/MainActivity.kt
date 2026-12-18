@@ -41,7 +41,7 @@ class MainActivity : ComponentActivity() {
         // The view model reads this phone's connection and sign-in from local storage when it is
         // created, so by the first composition the first screen (sign-in or Home) is known.
         LaunchedEffect(Unit) { firstFrameReady = true }
-        InScanApp(viewModel = inventoryViewModel)
+        InScanApp(viewModel = inventoryViewModel.shop)
       }
     }
   }

@@ -3,7 +3,6 @@ import com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesS
 plugins {
   alias(libs.plugins.android.application)
   alias(libs.plugins.kotlin.compose)
-  alias(libs.plugins.google.devtools.ksp)
   alias(libs.plugins.roborazzi)
   alias(libs.plugins.google.services)
 }
@@ -60,11 +59,6 @@ android {
   sourceSets { getByName("debug").assets.directories.add("$projectDir/schemas") }
 }
 
-ksp {
-  // Room writes each schema version here so migrations can be written and tested against it.
-  arg("room.schemaLocation", "$projectDir/schemas")
-}
-
 googleServices {
   missingGoogleServicesStrategy = MissingGoogleServicesStrategy.WARN
 }
@@ -74,6 +68,8 @@ googleServices {
 // This makes it easy to add them back in the future if needed.
 dependencies {
   implementation(project(":core"))
+  // The screens, storage and shop connection, shared with the iOS app.
+  implementation(project(":shared"))
   implementation(platform(libs.androidx.compose.bom))
   implementation(platform(libs.firebase.bom))
   implementation(libs.accompanist.permissions)
@@ -121,6 +117,9 @@ dependencies {
   // Sync tests run the real shop server in-process and check what it stored.
   testImplementation(project(":server"))
   testImplementation(libs.ktor.server.cio)
+  // ShopSyncTest builds the shop client on OkHttp with a "lose signal" switch.
+  testImplementation(libs.ktor.client.core)
+  testImplementation(libs.ktor.client.okhttp)
   testImplementation(libs.roborazzi)
   testImplementation(libs.roborazzi.compose)
   testImplementation(libs.roborazzi.junit.rule)
@@ -131,6 +130,12 @@ dependencies {
   androidTestImplementation(libs.androidx.runner)
   debugImplementation(libs.androidx.compose.ui.test.manifest)
   debugImplementation(libs.androidx.compose.ui.tooling)
-  "ksp"(libs.androidx.room.compiler)
-  "ksp"(libs.moshi.kotlin.codegen)
+}
+
+// Ktor's OkHttp engine would pull OkHttp 5.5, whose Android library needs compileSdk 37. Hold every
+// OkHttp artifact at 5.3 until the app moves to compileSdk 37.
+configurations.configureEach {
+  resolutionStrategy.eachDependency {
+    if (requested.group == "com.squareup.okhttp3") useVersion("5.3.2")
+  }
 }
