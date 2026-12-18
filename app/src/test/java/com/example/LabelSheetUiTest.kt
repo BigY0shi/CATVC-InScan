@@ -9,6 +9,10 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.AppDatabase
+import com.example.data.MIGRATION_2_3
+import com.example.data.MIGRATION_3_4
+import com.example.data.getDatabase
+import com.example.data.resetForTests
 import com.example.data.InventoryViewModel
 import com.example.ui.MainScreen
 import kotlinx.coroutines.runBlocking

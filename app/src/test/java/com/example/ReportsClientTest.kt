@@ -26,7 +26,9 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.io.File
-import java.time.Instant
+import com.example.platform.AndroidSettings
+import okio.Path.Companion.toOkioPath
+import com.example.time.Instant
 
 // The Reports and My history calls against the real shop server (TestShopServer): a report loads,
 // every drill-down list has exactly its row's count, the CSV downloads, and permissions hold.
@@ -45,7 +47,7 @@ class ReportsClientTest {
     @After fun stop() = shop.close()
 
     private fun phone(name: String, who: String, pin: String): ShopClient = runBlocking {
-        val c = ShopClient(context, allowPlainHttp = true, prefsName = "reports_$name")
+        val c = ShopClient(AndroidSettings(context, "reports_$name"), allowPlainHttp = true)
         assertTrue(c.enroll(shop.baseUrl, shop.auth.newSetupCode("test"), "Test phone") is ShopResult.Ok)
         assertTrue(c.signIn(who, pin) is ShopResult.Ok)
         c
@@ -128,8 +130,8 @@ class ReportsClientTest {
     fun `the check-ins CSV downloads into the exports folder`() = runBlocking {
         val mia = phone("mia", "Mia", "5678")
         checkIn(mia, "Yamaha", "Dirt Bike", confirm = false)
-        val dir = File(context.cacheDir, "exports-test")
-        val file = ok(mia.exportCsv(ReportKeys.CHECK_INS, ExportRequest(preset = Presets.THIS_WEEK), dir))
+        val dir = File(context.cacheDir, "exports-test").toOkioPath()
+        val file = ok(mia.exportCsv(ReportKeys.CHECK_INS, ExportRequest(preset = Presets.THIS_WEEK), dir)).toFile()
         assertTrue(file.name.startsWith("inscan-check-ins-") && file.name.endsWith(".csv"))
         val text = file.readText()
         assertTrue(text.contains("Yamaha"))

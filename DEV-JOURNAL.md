@@ -10,6 +10,13 @@ Project decisions and verification evidence, newest entry first. Nothing counts 
 - **Built:** `GET /units/{id}/sales-agreement` returns the form with date, salesperson, year, make, model + sub-model, color, VIN, price and the vehicle-type box filled. Apache PDFBox 3.0.8 fills it; fields stay editable. Each opening is audited as `unit.sales_agreement`. Field map: `docs/sales-agreement.md`.
 - **Checked:** `:server:test` passes in full (new `SalesAgreementTest`: field values read back from the PDF, blank details, type mapping, the endpoint, the audit row, sign-in and not-found refusals). Page 1 of a filled sample was rendered and read. Run in a copy of the repo without `:app`, since the cloud sandbox can't reach Google Maven.
 - **Not done:** no button in the app yet; New/Used, fuel, engine #, odometer and hours aren't recorded by InScan, so they stay blank.
+## 2026-12-16: InScan runs on iPhone and iPad (shared Kotlin app, PR 40)
+
+- **Owner decision:** "Shared Kotlin app (Compose MP)" for iOS, picked on the decision card (2026-12-16). Not "locked".
+- **What changed:** screens, local database (Room KMP, same schema, DB name and migrations), shop client and sync (Ktor + kotlinx.serialization, outbox JSON stays readable) moved into `shared/`; `core` is multiplatform; `iosApp/` is a SwiftUI shell made by XcodeGen. Android keeps its prefs keys, DB and behaviour; `InventoryViewModel` hands the shop side to `ShopModel`.
+- **Checked (CI run 49911574213, commit 3ba00ab):** Android: core and server tests, 183 app unit tests, 0 failures; debug APK builds. iOS: core tests on the Simulator pass; framework and app build with Xcode 26; the app was installed and opened on an iPhone and an iPad Simulator and was still running 25 s later; both screenshots show the "Connect this phone to the shop system" screen in the InScan fonts. Logs and screenshots on branch `ci-output/ios`.
+- **Not checked yet:** camera reading, share sheet to the printer app, and sign-in against a real shop server on iOS (the Simulator has no camera and CI has no shop server). Not installed on a real iPhone: that needs an Apple Developer account (owner has none yet; organization enrollment recommended).
+- **Traps met:** Compose Multiplatform 1.11 links against the iOS 26 SDK (Xcode 16.4 fails with `UIViewLayoutRegion` undefined); the shared framework is arm64-Simulator only, so the app excludes x86_64; OkHttp is held at 5.3.2 because 5.5 needs compileSdk 37; GitHub's macOS arm64 runners were often unavailable (jobs cancelled after 15 min, re-run).
 
 ---
 

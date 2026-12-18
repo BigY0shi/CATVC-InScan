@@ -45,9 +45,9 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import java.time.LocalDate
-import java.time.ZoneId
-import java.time.ZonedDateTime
+import com.example.time.LocalDate
+import com.example.time.ZoneId
+import com.example.time.ZonedDateTime
 
 // The Scan screen against the locked mockup (prototypes/scan.html), every result-card row of the
 // spec's table (2c). The camera can't run here, so the picture is a plain placeholder. Units, tags

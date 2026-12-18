@@ -26,4 +26,5 @@ rootProject.name = "My Application"
 
 include(":app")
 include(":core")
+include(":shared")
 include(":server")

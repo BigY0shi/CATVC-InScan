@@ -23,9 +23,9 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import java.time.LocalDate
-import java.time.ZoneId
-import java.time.ZonedDateTime
+import com.example.time.LocalDate
+import com.example.time.ZoneId
+import com.example.time.ZonedDateTime
 
 // Home against the locked mockup (prototypes/home-a2b1c2.html): same frame size, same content.
 // The units here are test fixtures, never shipped.

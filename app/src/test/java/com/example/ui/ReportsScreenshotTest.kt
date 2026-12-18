@@ -62,10 +62,10 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import java.time.Instant
-import java.time.LocalDate
-import java.time.ZoneId
-import java.time.ZonedDateTime
+import com.example.time.Instant
+import com.example.time.LocalDate
+import com.example.time.ZoneId
+import com.example.time.ZonedDateTime
 
 // Reports and My history against the locked mockups (prototypes/reports.html, my-history.html):
 // same frame, same sample shop (Fri 30 Oct 2026, 9:38 am). Every DTO here is a test fixture shaped
