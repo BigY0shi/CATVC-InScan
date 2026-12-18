@@ -4,6 +4,12 @@ Project decisions and verification evidence, newest entry first. Nothing counts 
 
 ---
 
+## 2026-12-16: the shop server fills the sales agreement from a unit
+
+- **Asked:** Yoshi sent the shop's Powersports Vehicle Sales Agreement (fillable PDF, 101 fields) and asked for it to auto-fill with the bike's information. He chose the shop server as the place for it (over the Android app or the shared module), so both phone apps can use it without touching the iOS port.
+- **Built:** `GET /units/{id}/sales-agreement` returns the form with date, salesperson, year, make, model + sub-model, color, VIN, price and the vehicle-type box filled. Apache PDFBox 3.0.8 fills it; fields stay editable. Each opening is audited as `unit.sales_agreement`. Field map: `docs/sales-agreement.md`.
+- **Checked:** `:server:test` passes in full (new `SalesAgreementTest`: field values read back from the PDF, blank details, type mapping, the endpoint, the audit row, sign-in and not-found refusals). Page 1 of a filled sample was rendered and read. Run in a copy of the repo without `:app`, since the cloud sandbox can't reach Google Maven.
+- **Not done:** no button in the app yet; New/Used, fuel, engine #, odometer and hours aren't recorded by InScan, so they stay blank.
 ## 2026-12-16: InScan runs on iPhone and iPad (shared Kotlin app, PR 40)
 
 - **Owner decision:** "Shared Kotlin app (Compose MP)" for iOS, picked on the decision card (2026-12-16). Not "locked".
