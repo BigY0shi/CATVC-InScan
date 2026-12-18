@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.LabelSheetUiTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-18T23:15:42.262Z" hostname="ip-10-0-129-3" time="3.079">
+  <properties/>
+  <testcase name="sharing a label sends a PNG of it through the app's file provider and records the print" classname="com.example.LabelSheetUiTest" time="3.073"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[SLF4J(W): Class path contains multiple SLF4J providers.
+SLF4J(W): Found provider [ch.qos.logback.classic.spi.LogbackServiceProvider@29bd3fb9]
+SLF4J(W): Found provider [org.slf4j.nop.NOPServiceProvider@4ac6c5ad]
+SLF4J(W): See https://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J(I): Actual provider is of type [ch.qos.logback.classic.spi.LogbackServiceProvider@29bd3fb9]
+]]></system-err>
+</testsuite>

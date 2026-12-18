@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.countryatv.server.SetupCodeLifeTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-18T23:13:44.516Z" hostname="ip-10-0-129-3" time="0.025">
+  <properties/>
+  <testcase name="the console says how long the code lasts" classname="com.countryatv.server.SetupCodeLifeTest" time="0.005"/>
+  <testcase name="a code made without a time lasts 24 hours" classname="com.countryatv.server.SetupCodeLifeTest" time="0.005"/>
+  <testcase name="the console reads the hours after setup-code" classname="com.countryatv.server.SetupCodeLifeTest" time="0.003"/>
+  <testcase name="a code made for a week lasts a week and no longer" classname="com.countryatv.server.SetupCodeLifeTest" time="0.005"/>
+  <testcase name="a time outside 1 hour to 30 days is refused and no code is saved" classname="com.countryatv.server.SetupCodeLifeTest" time="0.003"/>
+  <testcase name="a longer code still works only once" classname="com.countryatv.server.SetupCodeLifeTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.countryatv.server.TimeFormatTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-18T23:13:45.038Z" hostname="ip-10-0-129-3" time="0.298">
+  <properties/>
+  <testcase name="text order is time order, including the first second of a day" classname="com.countryatv.server.TimeFormatTest" time="0.099"/>
+  <testcase name="a phone's print time is normalised, and something that isn't a time is refused" classname="com.countryatv.server.TimeFormatTest" time="0.097"/>
+  <testcase name="migrating an old shop rewrites every time column, and every column ending in _at or _until is covered" classname="com.countryatv.server.TimeFormatTest" time="0.101"/>
+  <system-out><![CDATA[2026-12-18 23:13:45 WARN  InScanMigrations - 1 stored value(s) in time columns weren't times and were left as they were
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

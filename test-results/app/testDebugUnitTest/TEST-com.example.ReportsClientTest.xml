@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.ReportsClientTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-18T23:15:45.350Z" hostname="ip-10-0-129-3" time="3.24">
+  <properties/>
+  <testcase name="employees are refused reports, and history is their own" classname="com.example.ReportsClientTest" time="0.872"/>
+  <testcase name="a report loads and every drill-down list has exactly its row's count" classname="com.example.ReportsClientTest" time="0.936"/>
+  <testcase name="sign-in stores the permissions the shop system sent" classname="com.example.ReportsClientTest" time="0.779"/>
+  <testcase name="the check-ins CSV downloads into the exports folder" classname="com.example.ReportsClientTest" time="0.651"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

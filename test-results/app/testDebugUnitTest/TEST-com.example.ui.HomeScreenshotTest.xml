@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.ui.HomeScreenshotTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-18T23:16:03.454Z" hostname="ip-10-0-129-3" time="0.259">
+  <properties/>
+  <testcase name="incoming shows the oldest check-in first, with no names, and the right counts" classname="com.example.ui.HomeScreenshotTest" time="0.034"/>
+  <testcase name="offline" classname="com.example.ui.HomeScreenshotTest" time="0.083"/>
+  <testcase name="normal" classname="com.example.ui.HomeScreenshotTest" time="0.066"/>
+  <testcase name="refused" classname="com.example.ui.HomeScreenshotTest" time="0.073"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

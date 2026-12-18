@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.countryatv.server.RolesTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-18T23:13:38.321Z" hostname="ip-10-0-129-3" time="1.307">
+  <properties/>
+  <testcase name="guardrail 2, there is always an active Admin" classname="com.countryatv.server.RolesTest" time="0.165"/>
+  <testcase name="Management adds people only into roles that can't do more than Management" classname="com.countryatv.server.RolesTest" time="0.086"/>
+  <testcase name="guardrail 3, only Admin changes roles, can't grant that, and nobody changes their own" classname="com.countryatv.server.RolesTest" time="0.125"/>
+  <testcase name="guardrail 1, Admin is fixed" classname="com.countryatv.server.RolesTest" time="0.044"/>
+  <testcase name="the migration seeds three roles and every person keeps a role equal to their old one" classname="com.countryatv.server.RolesTest" time="0.011"/>
+  <testcase name="guardrail 7, nobody loses their own history while anyone can see Reports" classname="com.countryatv.server.RolesTest" time="0.044"/>
+  <testcase name="guardrail 6, a removed permission refuses the very next request" classname="com.countryatv.server.RolesTest" time="0.136"/>
+  <testcase name="sign-in returns the person's id, role and permissions, and keeps the old role field" classname="com.countryatv.server.RolesTest" time="0.093"/>
+  <testcase name="guardrail 4, only an Admin resets an Admin's PIN" classname="com.countryatv.server.RolesTest" time="0.245"/>
+  <testcase name="guardrail 5, role changes are audited with before and after" classname="com.countryatv.server.RolesTest" time="0.088"/>
+  <testcase name="connecting a phone needs Connect a phone, which Management has and Employee doesn't" classname="com.countryatv.server.RolesTest" time="0.177"/>
+  <testcase name="retiring and undoing a sale need Retire, which only Admin has at launch" classname="com.countryatv.server.RolesTest" time="0.091"/>
+  <system-out><![CDATA[2026-12-18 23:13:38 WARN  InScanMigrations - 1 stored value(s) in time columns weren't times and were left as they were
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

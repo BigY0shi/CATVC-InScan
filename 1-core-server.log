@@ -1,0 +1,47 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Calculating task graph as no cached configuration is available for tasks: :core:jvmTest :server:test
+
+> Configure project :shared
+w: file:///home/runner/work/CATVC-InScan/CATVC-InScan/shared/build.gradle.kts:17:3: 'fun KotlinMultiplatformExtension.androidLibrary(configure: Action<DeprecatedKotlinMultiplatformAndroidLibraryTarget>): Unit' is deprecated. The 'androidLibrary' block is deprecated. Please use 'android' instead.
+w: file:///home/runner/work/CATVC-InScan/CATVC-InScan/shared/build.gradle.kts:37:30: 'val runtime: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/CATVC-InScan/CATVC-InScan/shared/build.gradle.kts:38:30: 'val foundation: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/CATVC-InScan/CATVC-InScan/shared/build.gradle.kts:39:30: 'val material3: String' is deprecated. Specify dependency directly.
+w: file:///home/runner/work/CATVC-InScan/CATVC-InScan/shared/build.gradle.kts:40:30: 'val ui: String' is deprecated. Specify dependency directly.
+
+> Task :server:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:kmpPartiallyResolvedDependenciesChecker
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:jvmTestProcessResources NO-SOURCE
+> Task :core:processJvmTestResources SKIPPED
+> Task :core:jvmProcessResources NO-SOURCE
+> Task :core:processJvmMainResources SKIPPED
+> Task :server:processTestResources NO-SOURCE
+> Task :server:processResources
+> Task :core:compileKotlinJvm
+> Task :core:compileJvmMainJava NO-SOURCE
+> Task :core:jvmMainClasses
+> Task :core:jvmJar
+> Task :core:compileTestKotlinJvm
+> Task :core:compileJvmTestJava NO-SOURCE
+> Task :core:jvmTestClasses
+> Task :core:jvmTest
+
+> Task :server:compileKotlin
+w: file:///home/runner/work/CATVC-InScan/CATVC-InScan/server/src/main/kotlin/com/countryatv/server/Database.kt:307:46 Unnecessary non-null assertion (!!) on a non-null receiver of type 'JsonObject'.
+
+> Task :server:compileJava NO-SOURCE
+> Task :server:classes
+> Task :server:jar
+
+> Task :server:compileTestKotlin
+w: file:///home/runner/work/CATVC-InScan/CATVC-InScan/server/src/test/kotlin/com/countryatv/server/CsvWriterTest.kt:41:42 Redundant creation of Json format. Creating instances for each usage can be slow.
+
+> Task :server:compileTestJava NO-SOURCE
+> Task :server:testClasses UP-TO-DATE
+> Task :server:test
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797635553207.json
+
+BUILD SUCCESSFUL in 1m 15s
+10 actionable tasks: 10 executed
+Configuration cache entry stored.

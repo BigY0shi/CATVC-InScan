@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.countryatv.server.StatusChangesTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-18T23:13:44.644Z" hostname="ip-10-0-129-3" time="0.393">
+  <properties/>
+  <testcase name="a tag confirm writes exactly one scan row, and a second confirm writes none" classname="com.countryatv.server.StatusChangesTest" time="0.095"/>
+  <testcase name="the backfill reads both audit shapes and matches the audit log" classname="com.countryatv.server.StatusChangesTest" time="0.01"/>
+  <testcase name="in stock since is the first move to In stock and later moves don't change it" classname="com.countryatv.server.StatusChangesTest" time="0.191"/>
+  <testcase name="the status route writes exactly one manual row per real change" classname="com.countryatv.server.StatusChangesTest" time="0.097"/>
+  <system-out><![CDATA[2026-12-18 23:13:44 WARN  InScanMigrations - 1 stored value(s) in time columns weren't times and were left as they were
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

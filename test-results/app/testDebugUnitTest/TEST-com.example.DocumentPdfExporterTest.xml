@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.DocumentPdfExporterTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-18T23:15:33.508Z" hostname="ip-10-0-129-3" time="0.107">
+  <properties/>
+  <testcase name="refuses without dealer details and names what is missing" classname="com.example.DocumentPdfExporterTest" time="0.046"/>
+  <testcase name="refuses finance summary without typed terms" classname="com.example.DocumentPdfExporterTest" time="0.032"/>
+  <testcase name="refuses a blank buyer instead of printing N-A" classname="com.example.DocumentPdfExporterTest" time="0.025"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

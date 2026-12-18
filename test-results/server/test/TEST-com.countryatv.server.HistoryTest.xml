@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.countryatv.server.HistoryTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-18T23:13:31.814Z" hostname="ip-10-0-129-3" time="1.734">
+  <properties/>
+  <testcase name="an edit made offline keeps its phone time in history" classname="com.countryatv.server.HistoryTest" time="0.373"/>
+  <testcase name="imports are no one's history and no one's work" classname="com.countryatv.server.HistoryTest" time="0.335"/>
+  <testcase name="paging is stable against asOf, ties appear once, and a late arrival doesn't land behind the cursor" classname="com.countryatv.server.HistoryTest" time="0.355"/>
+  <testcase name="a person's history needs See Reports, agrees with Work by person, and still opens for someone deactivated" classname="com.countryatv.server.HistoryTest" time="0.355"/>
+  <testcase name="my history is my own work, classified and folded, with no one else's id or name" classname="com.countryatv.server.HistoryTest" time="0.316"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

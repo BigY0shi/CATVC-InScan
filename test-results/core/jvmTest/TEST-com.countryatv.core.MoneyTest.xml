@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="MoneyTest[jvm]" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-18T23:13:19.535Z" hostname="ip-10-0-129-3" time="0.008">
+  <properties/>
+  <testcase name="unclear amounts are refused, never zero[jvm]" classname="com.countryatv.core.MoneyTest" time="0.004"/>
+  <testcase name="common ways of typing a price become exact cents[jvm]" classname="com.countryatv.core.MoneyTest" time="0.002"/>
+  <testcase name="formats as dollars[jvm]" classname="com.countryatv.core.MoneyTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

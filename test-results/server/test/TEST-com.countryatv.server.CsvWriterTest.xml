@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.countryatv.server.CsvWriterTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-18T23:13:31.576Z" hostname="ip-10-0-129-3" time="0.003">
+  <properties/>
+  <testcase name="one byte-order mark and CRLF line ends" classname="com.countryatv.server.CsvWriterTest" time="0.001"/>
+  <testcase name="a formula is guarded, then quoted" classname="com.countryatv.server.CsvWriterTest" time="0.001"/>
+  <testcase name="numbers are written as numbers and never guarded" classname="com.countryatv.server.CsvWriterTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

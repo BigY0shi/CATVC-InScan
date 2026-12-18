@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.ui.GateScreenshotTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-18T23:16:02.701Z" hostname="ip-10-0-129-3" time="0.747">
+  <properties/>
+  <testcase name="pinLocked" classname="com.example.ui.GateScreenshotTest" time="0.057"/>
+  <testcase name="unreachable" classname="com.example.ui.GateScreenshotTest" time="0.041"/>
+  <testcase name="pinTyping" classname="com.example.ui.GateScreenshotTest" time="0.047"/>
+  <testcase name="unreachableList" classname="com.example.ui.GateScreenshotTest" time="0.041"/>
+  <testcase name="pinIdle" classname="com.example.ui.GateScreenshotTest" time="0.11"/>
+  <testcase name="pinEmpty" classname="com.example.ui.GateScreenshotTest" time="0.068"/>
+  <testcase name="pinFont2" classname="com.example.ui.GateScreenshotTest" time="0.091"/>
+  <testcase name="pinWrong" classname="com.example.ui.GateScreenshotTest" time="0.049"/>
+  <testcase name="pinLockedNoTime" classname="com.example.ui.GateScreenshotTest" time="0.048"/>
+  <testcase name="who" classname="com.example.ui.GateScreenshotTest" time="0.064"/>
+  <testcase name="pinSmallPhone" classname="com.example.ui.GateScreenshotTest" time="0.059"/>
+  <testcase name="pinChecking" classname="com.example.ui.GateScreenshotTest" time="0.068"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

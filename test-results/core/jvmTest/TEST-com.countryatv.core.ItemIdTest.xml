@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ItemIdTest[jvm]" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-18T23:13:19.090Z" hostname="ip-10-0-129-3" time="0.141">
+  <properties/>
+  <testcase name="rejects anything that is not an id[jvm]" classname="com.countryatv.core.ItemIdTest" time="0.028"/>
+  <testcase name="ids are valid, unique and sort by time[jvm]" classname="com.countryatv.core.ItemIdTest" time="0.098"/>
+  <testcase name="the short form on a tag is the last 8 characters and survives sloppy typing[jvm]" classname="com.countryatv.core.ItemIdTest" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

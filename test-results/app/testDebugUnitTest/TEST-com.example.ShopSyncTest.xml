@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.ShopSyncTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-18T23:15:50.930Z" hostname="ip-10-0-129-3" time="7.976">
+  <properties/>
+  <testcase name="an expired sign-in stops the round and keeps every waiting change" classname="com.example.ShopSyncTest" time="0.803"/>
+  <testcase name="overlapping edits from two phones both land, and the later phone is told" classname="com.example.ShopSyncTest" time="0.839"/>
+  <testcase name="items logged with no signal wait on the phone and arrive once it reconnects" classname="com.example.ShopSyncTest" time="0.613"/>
+  <testcase name="a label printed and checked with no signal arrives in order and moves the item to In Stock" classname="com.example.ShopSyncTest" time="0.61"/>
+  <testcase name="fetching never overwrites an item with a change still held on this phone" classname="com.example.ShopSyncTest" time="0.827"/>
+  <testcase name="a save whose answer was lost is sent again without making a second item" classname="com.example.ShopSyncTest" time="0.599"/>
+  <testcase name="checking a label another phone printed but hasn't sent waits with the reason, then goes through" classname="com.example.ShopSyncTest" time="0.819"/>
+  <testcase name="typing the 8-character ID from a label never opens the wrong item when two share it" classname="com.example.ShopSyncTest" time="0.597"/>
+  <testcase name="scanning finds items on the phone by tag, ID or VIN, and asks the server for unknown ones" classname="com.example.ShopSyncTest" time="0.831"/>
+  <testcase name="two phones logging the same VIN offline - the second is refused, not merged" classname="com.example.ShopSyncTest" time="0.805"/>
+  <testcase name="a refused change is kept with its reason, holds back later changes to that item only, and can be fixed" classname="com.example.ShopSyncTest" time="0.627"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

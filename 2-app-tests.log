@@ -1,0 +1,106 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Calculating task graph as no cached configuration is available for tasks: :app:testDebugUnitTest
+> Task :server:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :core:jvmProcessResources NO-SOURCE
+> Task :core:kmpPartiallyResolvedDependenciesChecker
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:processJvmMainResources SKIPPED
+> Task :server:processResources UP-TO-DATE
+
+> Task :app:processDebugGoogleServices
+File google-services.json is missing.
+The Google Services Plugin cannot function without it.
+Searched locations: /home/runner/work/CATVC-InScan/CATVC-InScan/app/src/debug/google-services.json, /home/runner/work/CATVC-InScan/CATVC-InScan/app/src/debug/google-services.json, /home/runner/work/CATVC-InScan/CATVC-InScan/app/src/google-services.json, /home/runner/work/CATVC-InScan/CATVC-InScan/app/src/debug/google-services.json, /home/runner/work/CATVC-InScan/CATVC-InScan/app/src/Debug/google-services.json, /home/runner/work/CATVC-InScan/CATVC-InScan/app/google-services.json
+
+> Task :shared:androidPreBuild UP-TO-DATE
+> Task :shared:preAndroidMainBuild UP-TO-DATE
+> Task :shared:generateAndroidMainEmptyResourceFiles
+> Task :app:generateDebugResources
+> Task :app:generateDebugBuildConfig
+> Task :shared:kmpPartiallyResolvedDependenciesChecker
+> Task :shared:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:compileKotlinJvm UP-TO-DATE
+> Task :core:compileJvmMainJava NO-SOURCE
+> Task :core:jvmMainClasses UP-TO-DATE
+> Task :shared:convertXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :shared:copyNonXmlValueResourcesForAndroidMain NO-SOURCE
+> Task :core:jvmJar UP-TO-DATE
+> Task :shared:prepareComposeResourcesTaskForAndroidMain NO-SOURCE
+> Task :shared:generateResourceAccessorsForAndroidMain SKIPPED
+> Task :shared:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :shared:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :shared:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :shared:generateResourceAccessorsForCommonMain SKIPPED
+> Task :shared:generateActualResourceCollectorsForAndroidMain SKIPPED
+> Task :shared:copyAndroidMainComposeResourcesToAndroidAssets
+> Task :app:packageDebugResources
+> Task :shared:generateComposeResClass SKIPPED
+> Task :shared:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :shared:packageAndroidMainResources
+> Task :app:javaPreCompileDebug
+> Task :shared:writeAndroidMainAarMetadata
+> Task :shared:parseAndroidMainLocalResources
+> Task :server:compileKotlin UP-TO-DATE
+> Task :server:compileJava NO-SOURCE
+> Task :server:classes UP-TO-DATE
+> Task :server:jar UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths
+> Task :shared:generateAndroidMainRFile
+> Task :app:processDebugNavigationResources
+> Task :app:parseDebugLocalResources
+> Task :app:checkDebugAarMetadata
+> Task :app:compileDebugNavigationResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:generateDebugRFile
+> Task :shared:mapAndroidMainSourceSetPaths
+> Task :shared:processAndroidMainManifest
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:processDebugManifestForPackage
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest FROM-CACHE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :shared:generateAndroidMainAssets UP-TO-DATE
+> Task :shared:compileAndroidMainLibraryResources
+> Task :shared:mergeAndroidMainAssets
+> Task :app:mergeDebugAssets
+> Task :app:mergeDebugResources
+> Task :app:processDebugUnitTestManifest
+> Task :app:processDebugResources
+> Task :app:packageDebugUnitTestForUnitTest
+> Task :app:generateDebugUnitTestConfig
+> Task :shared:kspAndroidMain
+
+> Task :shared:compileAndroidMain
+w: file:///home/runner/work/CATVC-InScan/CATVC-InScan/shared/src/androidMain/kotlin/com/example/platform/CameraPreviewScanner.android.kt:63:26 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+w: file:///home/runner/work/CATVC-InScan/CATVC-InScan/shared/src/androidMain/kotlin/com/example/platform/Platform.android.kt:100:52 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/CATVC-InScan/CATVC-InScan/shared/src/commonMain/kotlin/com/example/shop/ShopModel.kt:287:33 Condition is always 'true'.
+w: file:///home/runner/work/CATVC-InScan/CATVC-InScan/shared/src/commonMain/kotlin/com/example/time/JavaTime.kt:231:46 Redundant call of conversion method.
+
+> Task :shared:processAndroidMainJavaRes
+> Task :shared:bundleAndroidMainClassesToCompileJar
+> Task :shared:bundleAndroidMainClassesToRuntimeJar
+
+> Task :app:compileDebugKotlin
+w: file:///home/runner/work/CATVC-InScan/CATVC-InScan/app/src/main/java/com/example/ui/MainScreen.kt:98:26 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+w: file:///home/runner/work/CATVC-InScan/CATVC-InScan/app/src/main/java/com/example/ui/theme/Theme.kt:44:20 'var statusBarColor: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/CATVC-InScan/CATVC-InScan/app/src/main/java/com/example/ui/theme/Theme.kt:45:20 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
+
+> Task :app:processDebugJavaRes
+> Task :app:compileDebugJavaWithJavac
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:compileDebugUnitTestKotlin
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processDebugUnitTestJavaRes
+> Task :app:testDebugUnitTest
+> Task :app:finalizeTestRoborazziDebug SKIPPED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797635629166.json
+
+BUILD SUCCESSFUL in 2m 24s
+53 actionable tasks: 47 executed, 1 from cache, 5 up-to-date
+Configuration cache entry stored.

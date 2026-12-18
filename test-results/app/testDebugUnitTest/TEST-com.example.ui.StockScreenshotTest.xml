@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.ui.StockScreenshotTest" tests="30" skipped="0" failures="0" errors="0" timestamp="2026-12-18T23:16:07.341Z" hostname="ip-10-0-129-3" time="1.78">
+  <properties/>
+  <testcase name="noMatchHere" classname="com.example.ui.StockScreenshotTest" time="0.114"/>
+  <testcase name="chip counts match Home and All means not sold" classname="com.example.ui.StockScreenshotTest" time="0.04"/>
+  <testcase name="incomingFromHome" classname="com.example.ui.StockScreenshotTest" time="0.089"/>
+  <testcase name="offlineNoMatch" classname="com.example.ui.StockScreenshotTest" time="0.073"/>
+  <testcase name="the unit screen offers only the status changes the shop's rules allow" classname="com.example.ui.StockScreenshotTest" time="0.039"/>
+  <testcase name="offline" classname="com.example.ui.StockScreenshotTest" time="0.067"/>
+  <testcase name="a search stays in its status and the chips count matches elsewhere" classname="com.example.ui.StockScreenshotTest" time="0.031"/>
+  <testcase name="findNothing" classname="com.example.ui.StockScreenshotTest" time="0.05"/>
+  <testcase name="tag IDs match in any case, with or without ID, and O for 0 and I or L for 1" classname="com.example.ui.StockScreenshotTest" time="0.036"/>
+  <testcase name="unitInStock" classname="com.example.ui.StockScreenshotTest" time="0.053"/>
+  <testcase name="search" classname="com.example.ui.StockScreenshotTest" time="0.066"/>
+  <testcase name="filterSheet" classname="com.example.ui.StockScreenshotTest" time="0.125"/>
+  <testcase name="filtered" classname="com.example.ui.StockScreenshotTest" time="0.076"/>
+  <testcase name="unitAdmin" classname="com.example.ui.StockScreenshotTest" time="0.057"/>
+  <testcase name="sortSheet" classname="com.example.ui.StockScreenshotTest" time="0.079"/>
+  <testcase name="in stock cards show colour, price and days in stock, and no names" classname="com.example.ui.StockScreenshotTest" time="0.033"/>
+  <testcase name="findBeforeTyping" classname="com.example.ui.StockScreenshotTest" time="0.042"/>
+  <testcase name="unitSalePending" classname="com.example.ui.StockScreenshotTest" time="0.063"/>
+  <testcase name="unitIncomingOffline" classname="com.example.ui.StockScreenshotTest" time="0.05"/>
+  <testcase name="incoming lists the oldest check-in first and says how long each has waited" classname="com.example.ui.StockScreenshotTest" time="0.034"/>
+  <testcase name="filter counts ignore their own group, so choosing a type doesn't zero the others" classname="com.example.ui.StockScreenshotTest" time="0.032"/>
+  <testcase name="tapping Sort opens the sort sheet and a row applies and closes" classname="com.example.ui.StockScreenshotTest" time="0.091"/>
+  <testcase name="noMatchAnywhere" classname="com.example.ui.StockScreenshotTest" time="0.058"/>
+  <testcase name="words match across punctuation and spacing, and grey is gray" classname="com.example.ui.StockScreenshotTest" time="0.037"/>
+  <testcase name="price sort puts empty prices last and never repeats a unit" classname="com.example.ui.StockScreenshotTest" time="0.047"/>
+  <testcase name="the search sheet jumps only on an exact tag ID or VIN" classname="com.example.ui.StockScreenshotTest" time="0.03"/>
+  <testcase name="tagScreen" classname="com.example.ui.StockScreenshotTest" time="0.056"/>
+  <testcase name="filterSheetNothing" classname="com.example.ui.StockScreenshotTest" time="0.08"/>
+  <testcase name="inStock" classname="com.example.ui.StockScreenshotTest" time="0.062"/>
+  <testcase name="findResults" classname="com.example.ui.StockScreenshotTest" time="0.062"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

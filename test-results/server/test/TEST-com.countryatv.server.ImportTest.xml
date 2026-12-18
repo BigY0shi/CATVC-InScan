@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.countryatv.server.ImportTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-18T23:13:33.549Z" hostname="ip-10-0-129-3" time="0.292">
+  <properties/>
+  <testcase name="released phones that don't say import still upload as before" classname="com.countryatv.server.ImportTest" time="0.093"/>
+  <testcase name="an imported unit and its status steps are recorded as an import, not as anyone's work" classname="com.countryatv.server.ImportTest" time="0.102"/>
+  <testcase name="importing needs Import old records, and an unknown source is refused" classname="com.countryatv.server.ImportTest" time="0.096"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

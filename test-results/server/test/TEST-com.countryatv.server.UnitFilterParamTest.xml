@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.countryatv.server.UnitFilterParamTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-18T23:13:45.337Z" hostname="ip-10-0-129-3" time="0.002">
+  <properties/>
+  <testcase name="a filter survives the round trip, and an unknown field is refused" classname="com.countryatv.server.UnitFilterParamTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

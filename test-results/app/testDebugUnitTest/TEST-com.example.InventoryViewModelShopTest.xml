@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.InventoryViewModelShopTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-18T23:15:33.662Z" hostname="ip-10-0-129-3" time="5.911">
+  <properties/>
+  <testcase name="scan lookups find a unit from its tag, its typed ID and its VIN, and Move to In stock is queued once" classname="com.example.InventoryViewModelShopTest" time="2.444"/>
+  <testcase name="logging, labelling, editing and selling an item from the form lands in the shop system" classname="com.example.InventoryViewModelShopTest" time="1.17"/>
+  <testcase name="an employee can't remove an item that is in the shop system" classname="com.example.InventoryViewModelShopTest" time="0.628"/>
+  <testcase name="a wrong setup code or PIN is refused in plain words" classname="com.example.InventoryViewModelShopTest" time="0.427"/>
+  <testcase name="a label for an item this phone doesn't know is shown, marked as possibly out of date, and can't be logged again" classname="com.example.InventoryViewModelShopTest" time="0.475"/>
+  <testcase name="old items upload once, keep their status, and items with gaps stay on the phone" classname="com.example.InventoryViewModelShopTest" time="0.76"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[SLF4J(W): Class path contains multiple SLF4J providers.
+SLF4J(W): Found provider [ch.qos.logback.classic.spi.LogbackServiceProvider@362c8ad5]
+SLF4J(W): Found provider [org.slf4j.nop.NOPServiceProvider@37146f37]
+SLF4J(W): See https://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J(I): Actual provider is of type [ch.qos.logback.classic.spi.LogbackServiceProvider@362c8ad5]
+]]></system-err>
+</testsuite>

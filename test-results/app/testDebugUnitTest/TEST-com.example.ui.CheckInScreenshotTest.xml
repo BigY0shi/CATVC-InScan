@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.ui.CheckInScreenshotTest" tests="41" skipped="0" failures="0" errors="0" timestamp="2026-12-18T23:15:58.928Z" hostname="ip-10-0-129-3" time="3.763">
+  <properties/>
+  <testcase name="save is disabled while saving" classname="com.example.ui.CheckInScreenshotTest" time="0.192"/>
+  <testcase name="makeMissing" classname="com.example.ui.CheckInScreenshotTest" time="0.133"/>
+  <testcase name="printNone" classname="com.example.ui.CheckInScreenshotTest" time="0.147"/>
+  <testcase name="tooSmallForTheVin" classname="com.example.ui.CheckInScreenshotTest" time="0.094"/>
+  <testcase name="vPIC body classes map to a type only when clear" classname="com.example.ui.CheckInScreenshotTest" time="0.069"/>
+  <testcase name="soldMatch" classname="com.example.ui.CheckInScreenshotTest" time="0.094"/>
+  <testcase name="VINs are cleaned before any check, O I and Q included" classname="com.example.ui.CheckInScreenshotTest" time="0.044"/>
+  <testcase name="a 16 or 18 character VIN is never taken as a serial without the switch" classname="com.example.ui.CheckInScreenshotTest" time="0.05"/>
+  <testcase name="review" classname="com.example.ui.CheckInScreenshotTest" time="0.097"/>
+  <testcase name="serial" classname="com.example.ui.CheckInScreenshotTest" time="0.066"/>
+  <testcase name="two copies print Box 1 of 2 and Box 2 of 2, and a small label drops the VIN row" classname="com.example.ui.CheckInScreenshotTest" time="0.078"/>
+  <testcase name="Add it later and It has none save no VIN" classname="com.example.ui.CheckInScreenshotTest" time="0.038"/>
+  <testcase name="editFromReview" classname="com.example.ui.CheckInScreenshotTest" time="0.083"/>
+  <testcase name="typeLargeText" classname="com.example.ui.CheckInScreenshotTest" time="0.1"/>
+  <testcase name="Next with the model missing marks it and says why" classname="com.example.ui.CheckInScreenshotTest" time="0.113"/>
+  <testcase name="printed" classname="com.example.ui.CheckInScreenshotTest" time="0.111"/>
+  <testcase name="addItLater" classname="com.example.ui.CheckInScreenshotTest" time="0.091"/>
+  <testcase name="didPrint" classname="com.example.ui.CheckInScreenshotTest" time="0.103"/>
+  <testcase name="whereIsTheVin" classname="com.example.ui.CheckInScreenshotTest" time="0.111"/>
+  <testcase name="type" classname="com.example.ui.CheckInScreenshotTest" time="0.081"/>
+  <testcase name="year" classname="com.example.ui.CheckInScreenshotTest" time="0.109"/>
+  <testcase name="leave" classname="com.example.ui.CheckInScreenshotTest" time="0.1"/>
+  <testcase name="price" classname="com.example.ui.CheckInScreenshotTest" time="0.059"/>
+  <testcase name="vin18" classname="com.example.ui.CheckInScreenshotTest" time="0.075"/>
+  <testcase name="printLater" classname="com.example.ui.CheckInScreenshotTest" time="0.105"/>
+  <testcase name="vinOffline" classname="com.example.ui.CheckInScreenshotTest" time="0.094"/>
+  <testcase name="reviewLargeText" classname="com.example.ui.CheckInScreenshotTest" time="0.072"/>
+  <testcase name="a failing VIN can't go on or be looked up without the tick" classname="com.example.ui.CheckInScreenshotTest" time="0.049"/>
+  <testcase name="price is required and never saved as zero" classname="com.example.ui.CheckInScreenshotTest" time="0.036"/>
+  <testcase name="vinPasses" classname="com.example.ui.CheckInScreenshotTest" time="0.075"/>
+  <testcase name="the lookup fills empty fields only, never the VIN or notes, and drops a result for an old VIN" classname="com.example.ui.CheckInScreenshotTest" time="0.042"/>
+  <testcase name="vinEmpty" classname="com.example.ui.CheckInScreenshotTest" time="0.109"/>
+  <testcase name="vinFails" classname="com.example.ui.CheckInScreenshotTest" time="0.1"/>
+  <testcase name="vinDuplicate" classname="com.example.ui.CheckInScreenshotTest" time="0.085"/>
+  <testcase name="vinShort" classname="com.example.ui.CheckInScreenshotTest" time="0.06"/>
+  <testcase name="copies stop at 1 and 5" classname="com.example.ui.CheckInScreenshotTest" time="0.216"/>
+  <testcase name="what the lookup didn't find is said in words" classname="com.example.ui.CheckInScreenshotTest" time="0.043"/>
+  <testcase name="makeKeyboard" classname="com.example.ui.CheckInScreenshotTest" time="0.084"/>
+  <testcase name="the model years run ahead of the calendar from July" classname="com.example.ui.CheckInScreenshotTest" time="0.049"/>
+  <testcase name="Cancel asks before leaving, Keep editing stays, Leave leaves" classname="com.example.ui.CheckInScreenshotTest" time="0.128"/>
+  <testcase name="editing from Review returns to Review" classname="com.example.ui.CheckInScreenshotTest" time="0.166"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

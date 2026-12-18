@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.countryatv.server.MigrationTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-18T23:13:34.132Z" hostname="ip-10-0-129-3" time="0.027">
+  <properties/>
+  <testcase name="a step that fails leaves the database exactly as it was" classname="com.countryatv.server.MigrationTest" time="0.012"/>
+  <testcase name="a Kotlin step runs once, after the steps before it" classname="com.countryatv.server.MigrationTest" time="0.005"/>
+  <testcase name="a database from the released schema migrates to the current one and keeps every row" classname="com.countryatv.server.MigrationTest" time="0.01"/>
+  <system-out><![CDATA[2026-12-18 23:13:34 WARN  InScanMigrations - 1 stored value(s) in time columns weren't times and were left as they were
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

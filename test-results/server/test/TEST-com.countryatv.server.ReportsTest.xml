@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.countryatv.server.ReportsTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-18T23:13:35.420Z" hostname="ip-10-0-129-3" time="2.9">
+  <properties/>
+  <testcase name="presets resolve on the server with the shop calendar, and Sunday-start weeks move Sunday's work" classname="com.countryatv.server.ReportsTest" time="0.334"/>
+  <testcase name="the summary's figure for every report is that report's first tile" classname="com.countryatv.server.ReportsTest" time="0.322"/>
+  <testcase name="units query pages through every match with no cap, and refuses a cursor from another filter" classname="com.countryatv.server.ReportsTest" time="0.362"/>
+  <testcase name="a drill-down opened after the shop moved on still lists what the report counted" classname="com.countryatv.server.ReportsTest" time="0.307"/>
+  <testcase name="an Employee is refused every report endpoint and other people's filters, and each refusal is recorded" classname="com.countryatv.server.ReportsTest" time="0.316"/>
+  <testcase name="every breakdown row's drill-down list has exactly the row's count, for every report and range" classname="com.countryatv.server.ReportsTest" time="0.634"/>
+  <testcase name="export writes one audit row with the real count, and taking the permission away refuses the next one" classname="com.countryatv.server.ReportsTest" time="0.327"/>
+  <testcase name="the figures are what happened this week" classname="com.countryatv.server.ReportsTest" time="0.298"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

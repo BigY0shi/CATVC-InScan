@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.countryatv.server.ClockTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-18T23:13:30.161Z" hostname="ip-10-0-129-3" time="1.412">
+  <properties/>
+  <testcase name="stored times come from the server's clock" classname="com.countryatv.server.ClockTest" time="0.969"/>
+  <testcase name="a session ends after 12 hours and a lockout after 5 minutes" classname="com.countryatv.server.ClockTest" time="0.439"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

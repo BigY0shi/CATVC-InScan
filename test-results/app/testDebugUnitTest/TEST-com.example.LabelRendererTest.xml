@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.LabelRendererTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-18T23:15:39.578Z" hostname="ip-10-0-129-3" time="2.68">
+  <properties/>
+  <testcase name="the VIN and ID are printed whole or not at all, never cut off" classname="com.example.LabelRendererTest" time="2.471"/>
+  <testcase name="a label too small is refused with a plain reason" classname="com.example.LabelRendererTest" time="0.045"/>
+  <testcase name="the printed tag is pure black and white, reads back exactly, and has the words beside the code" classname="com.example.LabelRendererTest" time="0.114"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
