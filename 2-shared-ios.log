@@ -1,0 +1,48 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Calculating task graph as no cached configuration is available for tasks: :shared:linkDebugFrameworkIosSimulatorArm64
+> Task :core:kmpPartiallyResolvedDependenciesChecker
+> Task :shared:kmpPartiallyResolvedDependenciesChecker
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :shared:checkIosSimulatorArm64MainComposeLibrariesCompatibility
+> Task :shared:convertXmlValueResourcesForAppleMain NO-SOURCE
+> Task :shared:copyNonXmlValueResourcesForAppleMain NO-SOURCE
+> Task :shared:prepareComposeResourcesTaskForAppleMain NO-SOURCE
+> Task :shared:generateResourceAccessorsForAppleMain SKIPPED
+> Task :core:exportCrossCompilationMetadataForIosSimulatorArm64ApiElements
+> Task :shared:convertXmlValueResourcesForIosMain NO-SOURCE
+> Task :shared:copyNonXmlValueResourcesForIosMain NO-SOURCE
+> Task :shared:prepareComposeResourcesTaskForIosMain NO-SOURCE
+> Task :shared:generateResourceAccessorsForIosMain SKIPPED
+> Task :shared:convertXmlValueResourcesForIosSimulatorArm64Main NO-SOURCE
+> Task :shared:copyNonXmlValueResourcesForIosSimulatorArm64Main NO-SOURCE
+> Task :shared:prepareComposeResourcesTaskForIosSimulatorArm64Main NO-SOURCE
+> Task :shared:generateResourceAccessorsForIosSimulatorArm64Main SKIPPED
+> Task :shared:convertXmlValueResourcesForCommonMain NO-SOURCE
+> Task :shared:convertXmlValueResourcesForNativeMain NO-SOURCE
+> Task :shared:copyNonXmlValueResourcesForCommonMain NO-SOURCE
+> Task :shared:copyNonXmlValueResourcesForNativeMain NO-SOURCE
+> Task :shared:prepareComposeResourcesTaskForNativeMain NO-SOURCE
+> Task :shared:prepareComposeResourcesTaskForCommonMain NO-SOURCE
+> Task :shared:generateResourceAccessorsForNativeMain SKIPPED
+> Task :shared:generateResourceAccessorsForCommonMain SKIPPED
+> Task :shared:generateActualResourceCollectorsForIosSimulatorArm64Main SKIPPED
+> Task :shared:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :shared:generateComposeResClass SKIPPED
+> Task :shared:downloadKotlinNativeDistribution
+> Task :core:downloadKotlinNativeDistribution UP-TO-DATE
+> Task :core:compileKotlinIosSimulatorArm64 UP-TO-DATE
+> Task :shared:kspKotlinIosSimulatorArm64
+> Task :shared:compileKotlinIosSimulatorArm64
+w: file:///Users/runner/work/CATVC-InScan/CATVC-InScan/shared/src/commonMain/kotlin/com/example/shop/ShopModel.kt:287:33 Condition is always 'true'.
+w: file:///Users/runner/work/CATVC-InScan/CATVC-InScan/shared/src/commonMain/kotlin/com/example/time/JavaTime.kt:231:46 Redundant call of conversion method.
+w: file:///Users/runner/work/CATVC-InScan/CATVC-InScan/shared/src/iosMain/kotlin/com/example/platform/CameraPreviewScanner.ios.kt:124:73 No cast needed.
+
+> Task :shared:linkDebugFrameworkIosSimulatorArm64
+w: The number of threads 4 is more than the number of processors 3
+gradle/actions: Writing build results to /Users/runner/work/_temp/.gradle-actions/build-results/__run_4-1797635713427.json
+
+BUILD SUCCESSFUL in 16m 1s
+10 actionable tasks: 8 executed, 2 up-to-date
+Configuration cache entry stored.

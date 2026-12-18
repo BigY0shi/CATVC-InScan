@@ -1,0 +1,46 @@
+Downloading https://services.gradle.org/distributions/gradle-9.3.1-bin.zip
+.............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%.............100%
+
+Welcome to Gradle 9.3.1!
+
+Here are the highlights of this release:
+ - Test reporting improvements
+ - Error and warning improvements
+ - Build authoring improvements
+
+For more details see https://docs.gradle.org/9.3.1/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Calculating task graph as no cached configuration is available for tasks: :core:iosSimulatorArm64Test
+
+> Configure project :shared
+w: file:///Users/runner/work/CATVC-InScan/CATVC-InScan/shared/build.gradle.kts:17:3: 'fun KotlinMultiplatformExtension.androidLibrary(configure: Action<DeprecatedKotlinMultiplatformAndroidLibraryTarget>): Unit' is deprecated. The 'androidLibrary' block is deprecated. Please use 'android' instead.
+w: file:///Users/runner/work/CATVC-InScan/CATVC-InScan/shared/build.gradle.kts:37:30: 'val runtime: String' is deprecated. Specify dependency directly.
+w: file:///Users/runner/work/CATVC-InScan/CATVC-InScan/shared/build.gradle.kts:38:30: 'val foundation: String' is deprecated. Specify dependency directly.
+w: file:///Users/runner/work/CATVC-InScan/CATVC-InScan/shared/build.gradle.kts:39:30: 'val material3: String' is deprecated. Specify dependency directly.
+w: file:///Users/runner/work/CATVC-InScan/CATVC-InScan/shared/build.gradle.kts:40:30: 'val ui: String' is deprecated. Specify dependency directly.
+
+> Task :core:kmpPartiallyResolvedDependenciesChecker
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:iosSimulatorArm64ProcessResources NO-SOURCE
+> Task :core:downloadKotlinNativeDistribution
+Kotlin/Native bundle directory /Users/runner/.konan/kotlin-native-prebuilt-macos-aarch64-2.3.21 is not empty. Native bundle files will be overwritten.
+Downloading native dependencies (LLVM, sysroot etc). This is a one-time action performed only on the first run of the compiler.
+Downloading dependency https://download.jetbrains.com/kotlin/native/resources/llvm/19-aarch64-macos/llvm-19-aarch64-macos-essentials-81.tar.gz to /Users/runner/.konan/dependencies/cache/llvm-19-aarch64-macos-essentials-81.tar.gz
+Done.
+Extracting dependency: /Users/runner/.konan/dependencies/cache/llvm-19-aarch64-macos-essentials-81.tar.gz into /Users/runner/.konan/dependencies
+Downloading dependency https://download.jetbrains.com/kotlin/native/libffi-3.3-1-macos-arm64.tar.gz to /Users/runner/.konan/dependencies/cache/libffi-3.3-1-macos-arm64.tar.gz
+Done.
+Extracting dependency: /Users/runner/.konan/dependencies/cache/libffi-3.3-1-macos-arm64.tar.gz into /Users/runner/.konan/dependencies
+
+> Task :core:compileKotlinIosSimulatorArm64
+> Task :core:iosSimulatorArm64MainKlibrary
+> Task :core:compileTestKotlinIosSimulatorArm64 NO-SOURCE
+> Task :core:linkDebugTestIosSimulatorArm64 NO-SOURCE
+> Task :core:iosSimulatorArm64Test SKIPPED
+gradle/actions: Writing build results to /Users/runner/work/_temp/.gradle-actions/build-results/__run_3-1797635540086.json
+
+BUILD SUCCESSFUL in 2m 51s
+3 actionable tasks: 3 executed
+Configuration cache entry stored.

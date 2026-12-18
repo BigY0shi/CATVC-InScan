@@ -1,0 +1,3 @@
+run: https://github.com/BigY0shi/CATVC-InScan/actions/runs/50408196943
+commit: e08f961c6949b8a5ee397146f0b05d51bdfbbdb7
+ref: claude/project-thread-bcnnfk
