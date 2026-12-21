@@ -306,6 +306,19 @@ class ShopClient(
         }
     }
 
+    // The shop's sales agreement for a unit, with its details filled in by the shop system
+    // (docs/sales-agreement.md). Saved as a PDF in [dir] so it can be shared to print.
+    suspend fun salesAgreement(unitId: String, dir: Path): ShopResult<Path> =
+        exchange("GET", "/units/" + enc(unitId) + "/sales-agreement", null, timeoutMillis = 60_000) { response ->
+            val name = Regex("filename=\"?([A-Za-z0-9._-]+)\"?").find(response.headers["Content-Disposition"].orEmpty())?.groupValues?.get(1)
+                ?: "sales-agreement.pdf"
+            fileSystem.createDirectories(dir)
+            val file = dir / name
+            val bytes = response.readRawBytes()
+            fileSystem.sink(file).buffer().use { it.write(bytes) }
+            file
+        }
+
     private fun RangeQuery.query(lead: String): String = when {
         preset != null -> lead + "preset=" + enc(preset)
         from != null && to != null -> lead + "from=" + enc(from) + "&to=" + enc(to)
