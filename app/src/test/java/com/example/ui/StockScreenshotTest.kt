@@ -13,7 +13,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import com.countryatv.core.LabelSpec
 import com.countryatv.core.UnitStatus
 import com.example.data.ShopUnitEntity
@@ -184,12 +187,14 @@ class StockScreenshotTest {
     @Test fun findResults() = shootFind("results", "RZR")
     @Test fun findNothing() = shootFind("nothing", "RZR 2019")
 
-    private fun shootUnit(name: String, short: String, admin: Boolean = false, problem: String? = null, waiting: Int = 0) {
+    private fun shootUnit(name: String, short: String, admin: Boolean = false, problem: String? = null, waiting: Int = 0,
+                          agreement: (() -> Unit)? = null, agreementBusy: Boolean = false) {
         val u = units.first { it.id.endsWith(short) }
         compose.setContent {
             InScanTheme {
                 Column(Modifier.fillMaxSize().background(Palette.bg)) {
-                    UnitScreen(u, "Dale Lewis", admin, waiting, problem, now, zone, {}, {}, {}, { _, _ -> }, Modifier.weight(1f))
+                    UnitScreen(u, "Dale Lewis", admin, waiting, problem, now, zone, {}, {}, {}, { _, _ -> }, Modifier.weight(1f),
+                        agreementBusy = agreementBusy, onSalesAgreement = agreement)
                     InBottomBar(Tab.STOCK, {}, {}, moreNeedsAttention = false)
                 }
             }
@@ -201,6 +206,26 @@ class StockScreenshotTest {
     @Test fun unitIncomingOffline() = shootUnit("incoming", "3HZW8RTB", problem = "No signal.", waiting = 1)
     @Test fun unitSalePending() = shootUnit("sale-pending", "G3XT5NWA")
     @Test fun unitAdmin() = shootUnit("admin", "H2CW8VKD", admin = true)
+
+    @Test
+    fun unitSalesAgreement() {
+        var asked = 0
+        shootUnit("sales-agreement", "5NVA9HQC", agreement = { asked++ })
+        compose.onNodeWithTag("unit.salesAgreement").performScrollTo().assertIsEnabled().performClick()
+        assertEquals(1, asked)
+    }
+
+    @Test
+    fun unitSalesAgreementBusy() {
+        shootUnit("sales-agreement-busy", "5NVA9HQC", agreement = {}, agreementBusy = true)
+        compose.onNodeWithTag("unit.salesAgreement").performScrollTo().assertIsNotEnabled()
+    }
+
+    @Test
+    fun unitWithoutSalesAgreementHook() {
+        shootUnit("no-agreement", "5NVA9HQC")
+        compose.onNodeWithTag("unit.salesAgreement").assertDoesNotExist()
+    }
 
     @Test
     fun tagScreen() {

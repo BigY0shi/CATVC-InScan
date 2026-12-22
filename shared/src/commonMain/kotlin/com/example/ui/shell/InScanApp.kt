@@ -314,11 +314,33 @@ private fun StockTab(
             // Opening a unit always fetches it fresh; the phone's copy shows meanwhile.
             var problem by remember(route.id) { mutableStateOf<String?>(null) }
             LaunchedEffect(route.id) { problem = vm.refreshUnit(route.id) }
+            val platform = rememberPlatformActions()
+            val scope = rememberCoroutineScope()
+            var agreementBusy by remember(route.id) { mutableStateOf(false) }
+            var agreementProblem by remember(route.id) { mutableStateOf<String?>(null) }
+            agreementProblem?.let { msg ->
+                AlertDialog(onDismissRequest = { agreementProblem = null }, confirmButton = { TextAction("OK", { agreementProblem = null }) },
+                    title = { Text("Couldn't get the sales agreement", style = InType.appTitle) }, text = { Text(msg, style = InType.body) })
+            }
             UnitScreen(
                 unit = units.firstOrNull { it.id == route.id }, signedInAs = signedInAs, isAdmin = isAdmin,
                 waiting = outbox.count { it.itemId == route.id }, checkProblem = problem, now = now, zone = zone,
                 onBack = onPop, onAccount = onAccount, onTag = { onPush(StockRoute.Label(route.id)) },
                 onChangeStatus = { next, reason -> vm.changeStatus(route.id, next, reason) },
+                agreementBusy = agreementBusy,
+                onSalesAgreement = {
+                    agreementBusy = true
+                    scope.launch {
+                        // Kept with the report exports: deleted after a day, and when someone else signs in.
+                        val (file, why) = vm.salesAgreement(route.id, ExportFiles.dir(platform.cacheDir))
+                        agreementBusy = false
+                        if (file != null) {
+                            if (!platform.shareFile(file, "application/pdf", "Print the sales agreement")) {
+                                agreementProblem = "Couldn't open the share sheet. Try again."
+                            }
+                        } else agreementProblem = why
+                    }
+                },
             )
         }
         is StockRoute.Label -> {

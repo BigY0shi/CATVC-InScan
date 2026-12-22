@@ -226,6 +226,15 @@ class ShopModel(
         is ShopResult.Unreachable -> r.message
     }
 
+    // The filled sales agreement, ready to share to a printer. Null value with a message on failure.
+    // A unit that is only on this phone so far can't have one yet: the shop system fills the form.
+    suspend fun salesAgreement(unitId: String, dir: okio.Path): Pair<okio.Path?, String?> = when (val r = client.salesAgreement(unitId, dir)) {
+        is ShopResult.Ok -> r.value to null
+        is ShopResult.Refused -> null to (if (r.code == "ITEM_NOT_FOUND") "The shop system doesn't have this unit yet. Send changes now, then try again." else r.message)
+        is ShopResult.NotSignedIn -> null to r.message
+        is ShopResult.Unreachable -> null to r.message
+    }
+
     // Only from an explicit, labelled button on the unit screen. Follows the shop's status rules
     // (UnitStatus.canMoveTo); the change is saved on this phone first and sent when it can be.
     fun changeStatus(unitId: String, next: UnitStatus, reason: String = "") {

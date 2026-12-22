@@ -4,6 +4,14 @@ Project decisions and verification evidence, newest entry first. Nothing counts 
 
 ---
 
+## 2026-12-21: "Print the sales agreement" on the unit screen
+
+- **Asked:** Yoshi: "Yes add it" (2026-12-21), to adding the sales agreement button now that PR 41 (server fill) and PR 40 (shared screens) are merged.
+- **Built:** in `shared/`, so Android and iOS both get it. `ShopClient.salesAgreement` downloads `GET /units/{id}/sales-agreement` into `ExportFiles.dir` (same 24-hour / sign-out wipe as report exports); `UnitScreen` has a "Sales agreement" section with the button, hidden for retired units; tapping opens the platform share sheet with the PDF. Failures show a dialog; a unit the server doesn't have yet says to send changes first.
+- **Checked:** new Robolectric tests in `StockScreenshotTest` (button calls back, busy state disabled, no button without the hook). Compiled and run in CI only: the cloud sandbox can't reach Google Maven.
+
+---
+
 ## 2026-12-16: the shop server fills the sales agreement from a unit
 
 - **Asked:** Yoshi sent the shop's Powersports Vehicle Sales Agreement (fillable PDF, 101 fields) and asked for it to auto-fill with the bike's information. He chose the shop server as the place for it (over the Android app or the shared module), so both phone apps can use it without touching the iOS port.

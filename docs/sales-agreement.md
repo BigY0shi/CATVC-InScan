@@ -4,6 +4,8 @@ The shop server fills Country ATV & Cycle's Powersports Vehicle Sales Agreement 
 
 `GET /units/{id}/sales-agreement` (any signed-in phone) returns the 3-page PDF, shown inline, named like `sales-agreement-2025-Honda-CRF450R.pdf`. Each request is recorded in the audit log as `unit.sales_agreement`.
 
+In the app, a unit's screen has **Print the sales agreement** (hidden for retired units). It downloads the PDF into the phone's exports folder (deleted after a day, or when someone else signs in) and opens the share sheet, where the person picks a printer or another app. A unit that is only on the phone so far gets "The shop system doesn't have this unit yet".
+
 The blank form is `server/src/main/resources/forms/sales-agreement.pdf`. Replace that file to change the form; the field names below must stay.
 
 ## What gets filled

@@ -28,6 +28,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Print
 import androidx.compose.material.icons.rounded.Straighten
 import androidx.compose.material3.AlertDialog
@@ -138,6 +139,9 @@ fun UnitScreen(
     onTag: () -> Unit,
     onChangeStatus: (UnitStatus, String) -> Unit,
     modifier: Modifier = Modifier,
+    // Sales agreement: [agreementBusy] while the shop system fills it; [onSalesAgreement] null hides the button.
+    agreementBusy: Boolean = false,
+    onSalesAgreement: (() -> Unit)? = null,
 ) {
     Column(modifier.fillMaxSize().background(Palette.bg)) {
         BackTopBar("Stock", signedInAs, onBack, onAccount)
@@ -189,6 +193,17 @@ fun UnitScreen(
                 SectionHeader("Tag")
                 Text("The tag on the box carries ID ${card.shortId} and a QR code that opens this unit.", style = InType.body, color = Palette.text)
                 RaisedButton("Preview and print the tag", onTag, Modifier.fillMaxWidth().testTag("unit.tag"), icon = Icons.Outlined.Print)
+            }
+            // Sales paperwork: the shop's sales agreement with this unit's details already in it.
+            if (onSalesAgreement != null && status != UnitStatus.RETIRED) {
+                Column(verticalArrangement = Arrangement.spacedBy(Space.item)) {
+                    SectionHeader("Sales agreement")
+                    Text("Year, make, model, colour, VIN, price and type are filled in. Buyer and payment are filled in at the counter.",
+                        style = InType.body, color = Palette.text)
+                    RaisedButton(if (agreementBusy) "Getting the sales agreement…" else "Print the sales agreement",
+                        { if (!agreementBusy) onSalesAgreement() }, Modifier.fillMaxWidth().testTag("unit.salesAgreement"),
+                        icon = Icons.Outlined.Description, enabled = !agreementBusy)
+                }
             }
             // Details.
             Column(verticalArrangement = Arrangement.spacedBy(Space.item)) {
