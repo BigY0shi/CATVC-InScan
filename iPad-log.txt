@@ -1,0 +1,179 @@
+getpwuid_r did not find a match for uid 501
+Timestamp               Ty Process[PID:TID]
+2026-12-23 02:54:33.725 Df InScan[27209:12d1b] [com.apple.xpc:connection] [0x600003d081e0] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.daemon
+2026-12-23 02:54:33.731 Df InScan[27209:12d21] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-12-23 02:54:33.733 Df InScan[27209:12d1b] [com.apple.UIKit:BackgroundTask] Creating new assertion because there is no existing background assertion.
+2026-12-23 02:54:33.734 Df InScan[27209:12d1b] [com.apple.UIKit:BackgroundTask] Creating new background assertion
+2026-12-23 02:54:33.734 Df InScan[27209:12d1b] [com.apple.UIKit:BackgroundTask] Created new background assertion <BKSProcessAssertion: 0x6000021069e0>
+2026-12-23 02:54:33.734 Df InScan[27209:12d1b] [com.apple.runningboard:connection] Initializing connection
+2026-12-23 02:54:33.734 Df InScan[27209:12d1b] [com.apple.runningboard:process] Removing all cached process handles
+2026-12-23 02:54:33.736 Df InScan[27209:12d1b] [com.apple.runningboard:connection] Creating connection to com.apple.runningboard
+2026-12-23 02:54:33.736 Df InScan[27209:12d1b] [com.apple.xpc:connection] [0x600003d000f0] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2026-12-23 02:54:33.737 Df InScan[27209:12d1e] [com.apple.xpc:connection] [0x104c06790] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-23 02:54:33.737 Df InScan[27209:12d20] [com.apple.runningboard:connection] Sending handshake request attempt #1 to server
+2026-12-23 02:54:33.742 Df InScan[27209:12d20] [com.apple.runningboard:connection] Handshake succeeded
+2026-12-23 02:54:33.744 Df InScan[27209:12d20] [com.apple.runningboard:connection] Identity resolved as app<com.countryatv.inscan((null))>
+2026-12-23 02:54:33.745 Df InScan[27209:12d1b] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x6000021069e0>
+2026-12-23 02:54:33.745 Df InScan[27209:12d1b] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x600001704fc0>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 1123 (elapsed = 0).
+2026-12-23 02:54:33.745 Df InScan[27209:12d1b] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UIApplicationSceneKeyboardSettings on FBSSceneSettings
+2026-12-23 02:54:33.747 A  InScan[27209:12d20] (RunningBoardServices) didChangeInheritances
+2026-12-23 02:54:33.758 Df InScan[27209:12d1b] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneOcclusionSettings> on FBSSceneSettings
+2026-12-23 02:54:33.758 Df InScan[27209:12d1b] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneInterfaceProtectionSceneSettings> on FBSSceneSettings
+2026-12-23 02:54:33.758 Df InScan[27209:12d1b] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UIHomeAffordanceHostSceneSettings> on FBSSceneSettings
+2026-12-23 02:54:33.759 Df InScan[27209:12d1b] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISystemShellSceneHostingEnvironmentSettings on FBSSceneSettings
+2026-12-23 02:54:33.759 Df InScan[27209:12d0c] [com.apple.UIKit:Application] Deactivation reason added: 10; deactivation reasons: 0 -> 1024; animating application lifecycle event: 0
+2026-12-23 02:54:33.759 Df InScan[27209:12d1b] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneRenderingEnvironmentSettings on FBSSceneSettings
+2026-12-23 02:54:33.759 Df InScan[27209:12d1b] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneTransitioningHostSettings> on FBSSceneSettings
+2026-12-23 02:54:33.760 E  InScan[27209:0] [com.apple.os_debug_log:] assertion failed: 24H241 22F77: libxpc.dylib + 72720 [021C0BF8-EDD4-395A-B281-2CC7A26F742F]: 0x7d
+2026-12-23 02:54:33.760 Df InScan[27209:12d0c] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.open
+2026-12-23 02:54:33.760 Df InScan[27209:12d1b] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingContentSizePreferenceClientSettings> on FBSSceneClientSettings
+2026-12-23 02:54:33.761 Df InScan[27209:12d1b] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneHostingTraitCollectionPropagationSettings on FBSSceneSettings
+2026-12-23 02:54:33.762 Df InScan[27209:12d1b] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationSettings> on FBSSceneSettings
+2026-12-23 02:54:33.763 Df InScan[27209:12d1b] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationClientSettings> on FBSSceneClientSettings
+2026-12-23 02:54:33.763 Df InScan[27209:12d1b] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingEventDeferringSettings> on FBSSceneSettings
+2026-12-23 02:54:33.764 Df InScan[27209:12d0c] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.workspace-service
+2026-12-23 02:54:33.765 Df InScan[27209:12d0c] [com.apple.FrontBoard:Common] FBSWorkspace registering source: com.apple.frontboard.systemappservices
+2026-12-23 02:54:33.768 Df InScan[27209:12d0c] [com.apple.FrontBoard:Common] FBSWorkspace connected to endpoint : <BSServiceConnectionEndpoint: 0x600001701e00; target: com.apple.frontboard.systemappservices; service: com.apple.frontboard.workspace-service>
+2026-12-23 02:54:33.768 Df InScan[27209:12d0c] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x600002c02c80 com.apple.frontboard.systemappservices> attempting immediate handshake from activate
+2026-12-23 02:54:33.771 Df InScan[27209:12d0c] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x600002c02c80 com.apple.frontboard.systemappservices> sent handshake
+2026-12-23 02:54:33.771 Df InScan[27209:12d0c] [com.apple.runningboard:general] Added observer for process assertions expiration warning: <_RBSExpirationWarningClient: 0x600000212a60>
+2026-12-23 02:54:33.774 Df InScan[27209:12d1b] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneSettings
+2026-12-23 02:54:33.780 Df InScan[27209:12d1b] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneClientSettings
+2026-12-23 02:54:33.785 Df InScan[27209:12d1f] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneSettingsCore on FBSSceneSettings
+2026-12-23 02:54:33.786 Df InScan[27209:12d1f] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneClientSettingsCore on FBSSceneClientSettings
+2026-12-23 02:54:33.789 Df InScan[27209:12d1f] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneSettings setting counterpart class: UIApplicationSceneSettings
+2026-12-23 02:54:33.789 Df InScan[27209:12d1f] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneClientSettings setting counterpart class: UIApplicationSceneClientSettings
+2026-12-23 02:54:33.790 Df InScan[27209:12d1f] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneTransitionContextCore on FBSSceneTransitionContext
+2026-12-23 02:54:33.801 Df InScan[27209:12d0c] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x104d08830> for initial
+2026-12-23 02:54:33.802 Df InScan[27209:12d0c] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x104d08830> for CADisplay KVO
+2026-12-23 02:54:33.806 Df InScan[27209:12d0c] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 1, category name = (null)
+2026-12-23 02:54:33.807 Df InScan[27209:12d0c] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 0, category name = (null)
+2026-12-23 02:54:33.816 Df InScan[27209:12d0c] [com.apple.dt.xctest:Default] Registering for test daemon availability notify post.
+2026-12-23 02:54:33.816 Df InScan[27209:12d0c] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-23 02:54:33.817 Df InScan[27209:12d0c] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-23 02:54:33.817 Df InScan[27209:12d0c] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-23 02:54:33.817 Df InScan[27209:12d0c] [com.apple.UIKit:Application] Deactivation reason added: 11; deactivation reasons: 1024 -> 3072; animating application lifecycle event: 0
+2026-12-23 02:54:33.818 Df InScan[27209:12d0c] [com.apple.UIKit:ViewServices] Launching as view service: NO
+2026-12-23 02:54:33.818 Df InScan[27209:12d0c] [com.apple.UIKit:Application] Deactivation reason removed: 10; deactivation reasons: 3072 -> 2048; animating application lifecycle event: 0
+2026-12-23 02:54:33.829 Df InScan[27209:12d0c] [com.apple.UIKit:EventBus] Event Timing Profile for Touch: not found, path="/System/Library/EventTimingProfiles/Sim.Touch.plist"
+2026-12-23 02:54:33.830 Df InScan[27209:12d0c] [com.apple.UIKit:EventBus] Event Timing Profile for Pencil: not found, path="/System/Library/EventTimingProfiles/Sim.Pencil.plist"
+2026-12-23 02:54:33.831 Df InScan[27209:12d0c] [com.apple.UIKit:UpdateScheduler] Selected display: name=LCD (PurpleMain), id=1
+2026-12-23 02:54:33.835 A  InScan[27209:12d1d] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-23 02:54:33.936 Df InScan[27209:12d0c] [com.apple.xpc:connection] [0x104e04e70] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-23 02:54:33.951 Df InScan[27209:12d0c] [com.apple.UIKit:BackgroundTask] Will add backgroundTask with taskName: Persistent SceneSession Map Update, expirationHandler: <__NSGlobalBlock__: 0x1e6965d48>
+2026-12-23 02:54:33.951 Df InScan[27209:12d0c] [com.apple.UIKit:BackgroundTask] Reusing background assertion <BKSProcessAssertion: 0x6000021069e0>
+2026-12-23 02:54:33.951 Df InScan[27209:12d0c] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x6000021069e0>
+2026-12-23 02:54:33.951 Df InScan[27209:12d0c] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x600001709ec0>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 1123 (elapsed = 0).
+2026-12-23 02:54:33.952 Df InScan[27209:12d0c] [com.apple.UIKit:Application] Deactivation reason added: 5; deactivation reasons: 2048 -> 2080; animating application lifecycle event: 1
+2026-12-23 02:54:33.953 Df InScan[27209:12d0c] [com.apple.UIKit:InterfaceStyle] Should send trait collection or coordinate space update, interface style 1 -> 1, <UIWindowScene: 0x104e05e90> (DFC44817-91BB-4005-8BE6-8FEC554FDCCA)
+2026-12-23 02:54:33.954 Df InScan[27209:12d0c] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x104e05e90> (DFC44817-91BB-4005-8BE6-8FEC554FDCCA)
+2026-12-23 02:54:33.956 Df InScan[27209:12d0c] [com.apple.UIKit:HomeAffordanceObservation] Initializing: <_UIHomeAffordanceSceneNotifier: 0x600002909f80>; with scene: <UIWindowScene: 0x104e05e90>
+2026-12-23 02:54:33.956 Df InScan[27209:12d0c] [com.apple.BacklightServices:scenes] 0x600000c0a370 setDelegate:<0x600000c140c0 _UIBacklightEnvironment> hasDelegate:YES for environment:sceneID:com.countryatv.inscan-default
+2026-12-23 02:54:33.957 Df InScan[27209:12d0c] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x104e05e90> (DFC44817-91BB-4005-8BE6-8FEC554FDCCA)
+2026-12-23 02:54:33.957 Df InScan[27209:12d0c] [com.apple.UIKit:EventDeferring] [0x60000290a140] Initialized with scene: <UIWindowScene: 0x104e05e90>; behavior: <_UIEventDeferringBehavior_iOS: 0x60000020fb20>; availableForProcess: 1, systemShellManagesKeyboardFocus: 1
+2026-12-23 02:54:33.965 Df InScan[27209:12d0c] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x600002105540; process scope; status: target> was:none
+2026-12-23 02:54:33.965 Df InScan[27209:12d0c] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPad to LastOneWins
+2026-12-23 02:54:33.965 Df InScan[27209:12d0c] [com.apple.UIKit:KeyWindow] Scene target of keyboard event deferring environment did change: 1; scene: UIWindowScene: 0x104e05e90; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.countryatv.inscan-default
+2026-12-23 02:54:33.965 Df InScan[27209:12d0c] [com.apple.UIKit:UIFocus] Focus system enabled
+2026-12-23 02:54:33.966 Df InScan[27209:12d0c] [com.apple.UIKit:UIFocus] Failed to update focus with context <UIFocusUpdateContext: 0x600003300140: previouslyFocusedItem=(null), nextFocusedItem=(null), focusHeading=None>. No additional info available.
+2026-12-23 02:54:33.967 Df InScan[27209:12d0c] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x104e05e90> (DFC44817-91BB-4005-8BE6-8FEC554FDCCA)
+2026-12-23 02:54:33.967 Df InScan[27209:12d0c] [com.apple.UIKit:EventDeferring] [0x60000290a140] Scene target of event deferring environments did update: scene: 0x104e05e90; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-23 02:54:33.967 Df InScan[27209:12d0c] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x104e05e90; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.countryatv.inscan-default
+2026-12-23 02:54:33.967 Df InScan[27209:12d0c] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPad to SystemShellManaged
+2026-12-23 02:54:33.967 Df InScan[27209:12d0c] [com.apple.UIKit:KeyWindow] Key window needs update: 0; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x104e05e90; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x0; reason: UIWindowScene: 0x104e05e90: Window scene became target of keyboard environment
+2026-12-23 02:54:33.967 Df InScan[27209:12d0c] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x104e05e90> (DFC44817-91BB-4005-8BE6-8FEC554FDCCA)
+2026-12-23 02:54:33.968 Df InScan[27209:12d0c] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x104e05e90> (DFC44817-91BB-4005-8BE6-8FEC554FDCCA)
+2026-12-23 02:54:33.968 Df InScan[27209:12d0c] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x104e05e90> (DFC44817-91BB-4005-8BE6-8FEC554FDCCA)
+2026-12-23 02:54:34.000 Df InScan[27209:12d0c] [com.apple.UIKit:PointerLockState] preferredPointerLockStatus updated: scene: <UIWindowScene: 0x104e05e90; role: UIWindowSceneSessionRoleApplication; persistentIdentifier: DFC44817-91BB-4005-8BE6-8FEC554FDCCA; activationState: UISceneActivationStateUnattached>; viewController: <_TtGC7SwiftUI19UIHostingControllerGVS_15ModifiedContentVS_7AnyViewVS_12RootModifier__: 0x10501a800>; preferredPointerLockStatus: _UIPointerLockStatusUnlocked
+2026-12-23 02:54:34.001 Df InScan[27209:12d0c] [com.apple.UIKit:KeyWindow] Key window API is scene-level: YES
+2026-12-23 02:54:34.001 Df InScan[27209:12d0c] [com.apple.UIKit:KeyWindow] UIWindowScene: 0x104e05e90: Window became key in scene: UIWindow: 0x104e085b0; contextId: 0x2F5CF723: reason: UIWindowScene: 0x104e05e90: Window requested to become key in scene: 0x104e085b0
+2026-12-23 02:54:34.001 Df InScan[27209:12d0c] [com.apple.UIKit:KeyWindow] Key window needs update: 1; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x104e05e90; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x104e085b0; reason: UIWindowScene: 0x104e05e90: Window requested to become key in scene: 0x104e085b0
+2026-12-23 02:54:34.001 Df InScan[27209:12d0c] [com.apple.UIKit:KeyWindow] Window did become application key: UIWindow: 0x104e085b0; contextId: 0x2F5CF723; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.countryatv.inscan-default
+2026-12-23 02:54:34.001 Df InScan[27209:12d0c] [com.apple.UIKit:EventDeferring] [0x60000290a140] Begin local event deferring requested for token: 0x6000026057a0; environments: 1; reason: UIWindowScene: 0x104e05e90: Begin event deferring in keyboardFocus for window: 0x104e085b0
+2026-12-23 02:54:34.002 Df InScan[27209:12d0c] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x104e05e90> (DFC44817-91BB-4005-8BE6-8FEC554FDCCA)
+2026-12-23 02:54:34.004 Df InScan[27209:12d1d] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x600002105540; token: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.countryatv.inscan-default; status: ancestor> was:target
+2026-12-23 02:54:34.004 Df InScan[27209:12d1d] [com.apple.BackBoard:EventDelivery] observerPolicyDidChange: 0x600002105540 -> <_UIKeyWindowSceneObserver: 0x600000c143c0>
+2026-12-23 02:54:34.006 Df InScan[27209:12d0c] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.countryatv.inscan-default  persistentID: DFC44817-91BB-4005-8BE6-8FEC554FDCCA
+2026-12-23 02:54:34.007 Df InScan[27209:12d0c] [com.apple.UIKit:Application] Ignoring already applied deactivation reason: 5; deactivation reasons: 2080
+2026-12-23 02:54:34.007 Df InScan[27209:12d0c] [com.apple.UIKit:Application] Deactivation reason added: 12; deactivation reasons: 2080 -> 6176; animating application lifecycle event: 1
+2026-12-23 02:54:34.007 Df InScan[27209:12d0c] [com.apple.UIKit:Application] Deactivation reason removed: 11; deactivation reasons: 6176 -> 4128; animating application lifecycle event: 1
+2026-12-23 02:54:34.008 Df InScan[27209:12d22] [com.apple.UIIntelligenceSupport:xpc] establishing connection to agent
+2026-12-23 02:54:34.009 Df InScan[27209:12d0c] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x104e05e90> (DFC44817-91BB-4005-8BE6-8FEC554FDCCA)
+2026-12-23 02:54:34.011 Df InScan[27209:12d22] [com.apple.xpc:session] [0x600002102da0] Session created.
+2026-12-23 02:54:34.011 Df InScan[27209:12d22] [com.apple.xpc:session] [0x600002102da0] Session created from connection [0x600003d043c0]
+2026-12-23 02:54:34.011 Df InScan[27209:12d22] [com.apple.xpc:connection] [0x600003d043c0] activating connection: mach=true listener=false peer=false name=com.apple.uiintelligencesupport.agent
+2026-12-23 02:54:34.012 Df InScan[27209:12d22] [com.apple.xpc:session] [0x600002102da0] Session activated
+2026-12-23 02:54:34.031 A  InScan[27209:12d0c] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-23 02:54:34.212 Df InScan[27209:12d0c] [com.apple.xpc:connection] [0x104e0bc70] activating connection: mach=true listener=false peer=false name=com.apple.metal.simulator
+2026-12-23 02:54:34.216 Df InScan[27209:12d0c] [com.apple.xpc:connection] [0x104c11970] activating connection: mach=true listener=false peer=false name=com.apple.metal.simulator
+2026-12-23 02:54:34.217 Df InScan[27209:12d0c] [com.apple.xpc:connection] [0x104d11b20] activating connection: mach=true listener=false peer=false name=com.apple.metal.simulator
+2026-12-23 02:54:34.351 Df InScan[27209:12d22] [com.apple.xpc:connection] [0x104c164b0] activating connection: mach=true listener=false peer=false name=com.apple.fontservicesd
+2026-12-23 02:54:34.407 Df InScan[27209:12d0c] [com.apple.network:] networkd_settings_read_from_file initialized networkd settings by reading plist directly
+2026-12-23 02:54:34.408 Df InScan[27209:12d0c] [com.apple.network:] networkd_settings_read_from_file initialized networkd settings by reading plist directly
+2026-12-23 02:54:34.466 Df InScan[27209:12d1d] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 2
+2026-12-23 02:54:34.466 Df InScan[27209:12d1d] [com.apple.UIKit:BackgroundTask] Ending task with identifier 2 and description: <_UIBackgroundTaskInfo: 0x600001709ec0>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 1123 (elapsed = 0), _expireHandler: <__NSGlobalBlock__: 0x1e6965d48>
+2026-12-23 02:54:34.466 Df InScan[27209:12d1d] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x6000021069e0> (used by background task with identifier 2: <_UIBackgroundTaskInfo: 0x600001709ec0>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 1123 (elapsed = 0))
+2026-12-23 02:54:34.630 Df InScan[27209:12d0c] [com.apple.xpc:connection] [0x600003d04960] activating connection: mach=true listener=false peer=false name=com.apple.IOSurface.Remote
+2026-12-23 02:54:34.662 E  InScan[27209:12d0c] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-23 02:54:34.662 E  InScan[27209:12d0c] (libCoreFSCache.dylib) Errors found! Invalidating cache...
+2026-12-23 02:54:34.662 Df InScan[27209:12d0c] [com.apple.xpc:connection] [0x600003d24b40] activating connection: mach=false listener=false peer=false name=com.apple.MTLCompilerService
+2026-12-23 02:54:34.693 A  InScan[27209:12d0c] (Metal) compiling shader
+2026-12-23 02:54:34.759 Df InScan[27209:12d22] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 1
+2026-12-23 02:54:34.759 Df InScan[27209:12d22] [com.apple.UIKit:BackgroundTask] Ending task with identifier 1 and description: <_UIBackgroundTaskInfo: 0x600001704fc0>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 1123 (elapsed = 1), _expireHandler: (null)
+2026-12-23 02:54:34.759 Df InScan[27209:12d22] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x6000021069e0> (used by background task with identifier 1: <_UIBackgroundTaskInfo: 0x600001704fc0>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 1123 (elapsed = 1))
+2026-12-23 02:54:34.759 Df InScan[27209:12d22] [com.apple.UIKit:BackgroundTask] Will invalidate assertion: <BKSProcessAssertion: 0x6000021069e0> for task identifier: 1
+2026-12-23 02:54:34.794 A  InScan[27209:12d22] (RunningBoardServices) didChangeInheritances
+2026-12-23 02:54:34.984 A  InScan[27209:12d1d] (RunningBoardServices) didChangeInheritances
+2026-12-23 02:54:35.684 A  InScan[27209:12d0c] (Metal) compiling shader
+2026-12-23 02:54:35.697 E  InScan[27209:12d0c] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-23 02:54:35.697 E  InScan[27209:12d0c] (libCoreFSCache.dylib) Errors found! Invalidating cache...
+2026-12-23 02:54:35.698 A  InScan[27209:12d0c] (Metal) compiling shader
+2026-12-23 02:54:35.718 A  InScan[27209:12d0c] (Metal) compiling shader
+2026-12-23 02:54:35.726 A  InScan[27209:12d0c] (Metal) compiling shader
+2026-12-23 02:54:35.738 A  InScan[27209:12d0c] (Metal) compiling shader
+2026-12-23 02:54:35.752 A  InScan[27209:12d0c] (Metal) compiling shader
+2026-12-23 02:54:35.755 A  InScan[27209:12d0c] (Metal) compiling shader
+2026-12-23 02:54:35.757 A  InScan[27209:12d0c] (Metal) compiling shader
+2026-12-23 02:54:35.767 A  InScan[27209:12d0c] (Metal) compiling shader
+2026-12-23 02:54:35.780 A  InScan[27209:12d0c] (Metal) compiling shader
+2026-12-23 02:54:35.783 A  InScan[27209:12d0c] (Metal) compiling shader
+2026-12-23 02:54:35.788 A  InScan[27209:12d0c] (Metal) compiling shader
+2026-12-23 02:54:35.803 A  InScan[27209:12d0c] (Metal) compiling shader
+2026-12-23 02:54:35.832 A  InScan[27209:12d0c] (Metal) compiling shader
+2026-12-23 02:54:35.834 A  InScan[27209:12d0c] (Metal) compiling shader
+2026-12-23 02:54:35.929 A  InScan[27209:12d22] (RunningBoardServices) didChangeInheritances
+2026-12-23 02:54:35.931 Df InScan[27209:12d0c] [com.apple.UIKit:UIFocus] Failed to update focus with context <UIFocusUpdateContext: 0x600003310e60: previouslyFocusedItem=(null), nextFocusedItem=(null), focusHeading=None>. No additional info available.
+2026-12-23 02:54:35.933 A  InScan[27209:12d1e] (RunningBoardServices) didChangeInheritances
+2026-12-23 02:54:35.936 Df InScan[27209:12d1e] [com.apple.CoreAnalytics:client] No XPC connection in Simulator
+2026-12-23 02:54:35.936 Df InScan[27209:12d0c] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:1 [D1B25213-E953-4535-89DA-4B20ED99FCF2] (reporting strategy default)>
+2026-12-23 02:54:35.936 Df InScan[27209:12d0c] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:2 [2A951F1E-CBAC-4416-B07A-81AE4453025F] (reporting strategy default)>
+2026-12-23 02:54:35.936 Df InScan[27209:12d0c] [com.apple.network:activity] Set activity <nw_activity 50:1 [D1B25213-E953-4535-89DA-4B20ED99FCF2] (reporting strategy default)> as the global parent
+2026-12-23 02:54:35.936 Df InScan[27209:12d0c] [com.apple.UIKit:UpdateScheduler] Target list changed: <CADisplay:LCD PurpleMain>
+2026-12-23 02:54:35.937 E  InScan[27209:12d1e] [com.apple.app_launch_measurement:General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-23 02:54:35.939 Df InScan[27209:12d0c] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.countryatv.inscan-default  persistentID: DFC44817-91BB-4005-8BE6-8FEC554FDCCA
+2026-12-23 02:54:35.942 A  InScan[27209:12d0c] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-23 02:54:35.959 Df InScan[27209:12d0c] [com.apple.UIKit:EventDeferring] [0x60000290a140] Scene target of event deferring environments did update: scene: 0x104e05e90; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-23 02:54:35.959 Df InScan[27209:12d0c] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x104e05e90; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.countryatv.inscan-default
+2026-12-23 02:54:35.969 Df InScan[27209:12d0c] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.countryatv.inscan-default  persistentID: DFC44817-91BB-4005-8BE6-8FEC554FDCCA
+2026-12-23 02:54:35.971 Df InScan[27209:12d0c] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.countryatv.inscan-default  persistentID: DFC44817-91BB-4005-8BE6-8FEC554FDCCA
+2026-12-23 02:54:35.974 Df InScan[27209:12d0c] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x104e05e90> (DFC44817-91BB-4005-8BE6-8FEC554FDCCA)
+2026-12-23 02:54:35.975 Df InScan[27209:12d0c] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.countryatv.inscan-default  persistentID: DFC44817-91BB-4005-8BE6-8FEC554FDCCA
+2026-12-23 02:54:35.975 Df InScan[27209:12d0c] [com.apple.UIKit:Application] Deactivation reason removed: 12; deactivation reasons: 4128 -> 32; animating application lifecycle event: 1
+2026-12-23 02:54:35.976 Df InScan[27209:12d0c] [com.apple.KeyboardArbiter:Client] Send setDeactivating: N (-DeactivationReason:SuspendedEventsOnly)
+2026-12-23 02:54:35.977 Df InScan[27209:12d0c] [com.apple.UIKit:Application] Deactivation reason removed: 5; deactivation reasons: 32 -> 0; animating application lifecycle event: 0
+2026-12-23 02:54:35.978 Df InScan[27209:12d0c] [com.apple.KeyboardArbiter:Client] startConnection
+2026-12-23 02:54:35.994 Df InScan[27209:12d0c] [com.apple.xpc:connection] [0x104c09ab0] activating connection: mach=true listener=false peer=false name=com.apple.UIKit.KeyboardManagement.hosted
+2026-12-23 02:54:35.998 Df InScan[27209:12d0c] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.countryatv.inscan-default  persistentID: DFC44817-91BB-4005-8BE6-8FEC554FDCCA
+2026-12-23 02:54:35.999 Df InScan[27209:12d0c] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.countryatv.inscan-default  persistentID: DFC44817-91BB-4005-8BE6-8FEC554FDCCA
+2026-12-23 02:54:36.018 Df InScan[27209:12d0c] [com.apple.KeyboardArbiter:Client] handleKeyboardChange: set currentKeyboard:N (wasKeyboard:N)
+2026-12-23 02:54:36.018 Df InScan[27209:12d0c] [com.apple.UIKit:KeyboardSceneDelegate] forceReloadInputViews
+2026-12-23 02:54:36.018 Df InScan[27209:12d0c] [com.apple.UIKit:KeyboardSceneDelegate] Reloading input views for: <(null): 0x0; > force: 1
+2026-12-23 02:54:36.019 Df InScan[27209:12d0c] [com.apple.UIKit:KeyboardArbiterClientLog] isWritingToolsHandlingKeyboardTracking:Y (WT ready:Y, Arbiter ready:Y)
+2026-12-23 02:54:36.038 A  InScan[27209:12d1e] (RunningBoardServices) didChangeInheritances
+2026-12-23 02:54:36.068 Df InScan[27209:12d0c] [com.apple.network:activity] <nw_activity 50:1 [D1B25213-E953-4535-89DA-4B20ED99FCF2] (global parent) (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 4505ms
+2026-12-23 02:54:36.068 Df InScan[27209:12d0c] [com.apple.network:activity] <nw_activity 50:2 [2A951F1E-CBAC-4416-B07A-81AE4453025F] (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 4505ms
+2026-12-23 02:54:36.068 Df InScan[27209:12d0c] [com.apple.network:activity] Unsetting the global parent activity <nw_activity 50:1 [D1B25213-E953-4535-89DA-4B20ED99FCF2] (global parent) (reporting strategy default) complete (reason success)>
+2026-12-23 02:54:36.068 Df InScan[27209:12d0c] [com.apple.network:activity] Unset the global parent activity
+2026-12-23 02:54:36.069 E  InScan[27209:12d1f] [com.apple.app_launch_measurement:General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+2026-12-23 02:54:48.921 Df InScan[27209:12d0c] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.countryatv.inscan-default  persistentID: DFC44817-91BB-4005-8BE6-8FEC554FDCCA
+2026-12-23 02:54:50.898 Df InScan[27209:12d0c] [com.apple.KeyboardArbiter:Client] RX sceneBecameFocused:(null)
