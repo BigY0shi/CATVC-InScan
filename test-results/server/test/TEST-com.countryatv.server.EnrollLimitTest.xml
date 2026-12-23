@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.countryatv.server.EnrollLimitTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-21T22:39:32.446Z" hostname="runnervmee2he" time="0.324">
+  <properties/>
+  <testcase name="a code that works clears the address's wrong tries" classname="com.countryatv.server.EnrollLimitTest" time="0.058"/>
+  <testcase name="wrong tries older than 15 minutes stop counting" classname="com.countryatv.server.EnrollLimitTest" time="0.044"/>
+  <testcase name="five wrong setup codes lock that address out, even with the right code, until 15 minutes pass" classname="com.countryatv.server.EnrollLimitTest" time="0.052"/>
+  <testcase name="only the address the proxy added counts, not ones the caller claims" classname="com.countryatv.server.EnrollLimitTest" time="0.032"/>
+  <testcase name="a lockout is recorded once, and tries while locked out add nothing" classname="com.countryatv.server.EnrollLimitTest" time="0.067"/>
+  <testcase name="without a proxy header, tries are counted against the address that connected" classname="com.countryatv.server.EnrollLimitTest" time="0.033"/>
+  <testcase name="one address being locked out doesn't stop another" classname="com.countryatv.server.EnrollLimitTest" time="0.038"/>
+  <system-out><![CDATA[2026-12-21 22:39:32 WARN  InScanServer - 5 wrong setup codes from 203.0.113.7. That address can't try again until 2026-10-27T16:15:00Z.
+2026-12-21 22:39:32 WARN  InScanServer - 5 wrong setup codes from 203.0.113.7. That address can't try again until 2026-10-27T16:15:00Z.
+2026-12-21 22:39:32 WARN  InScanServer - 5 wrong setup codes from 203.0.113.7. That address can't try again until 2026-10-27T16:15:00Z.
+2026-12-21 22:39:32 WARN  InScanServer - 5 wrong setup codes from localhost. That address can't try again until 2026-10-27T16:15:00Z.
+2026-12-21 22:39:32 WARN  InScanServer - 5 wrong setup codes from 203.0.113.7. That address can't try again until 2026-10-27T16:15:00Z.
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

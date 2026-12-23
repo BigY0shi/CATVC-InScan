@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.countryatv.server.OccurredAtTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-21T22:39:35.792Z" hostname="runnervmee2he" time="0.638">
+  <properties/>
+  <testcase name="a phone time in the future or older than any queue is clamped and flagged, a little ahead is fine" classname="com.countryatv.server.OccurredAtTest" time="0.124"/>
+  <testcase name="a check-in made at 11-50 pm Sunday and received at 8 am Monday keeps its Sunday time" classname="com.countryatv.server.OccurredAtTest" time="0.123"/>
+  <testcase name="status changes, prints and confirms keep their phone times" classname="com.countryatv.server.OccurredAtTest" time="0.129"/>
+  <testcase name="older phones that send no time get the server's time" classname="com.countryatv.server.OccurredAtTest" time="0.124"/>
+  <testcase name="an old shop's rows get an occurred time and every unit a check-in time" classname="com.countryatv.server.OccurredAtTest" time="0.019"/>
+  <testcase name="a time that isn't a time is refused and nothing is saved" classname="com.countryatv.server.OccurredAtTest" time="0.119"/>
+  <system-out><![CDATA[2026-12-21 22:39:36 WARN  InScanMigrations - 1 stored value(s) in time columns weren't times and were left as they were
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

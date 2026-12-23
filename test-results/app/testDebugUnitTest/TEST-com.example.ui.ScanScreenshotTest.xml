@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.ui.ScanScreenshotTest" tests="33" skipped="0" failures="0" errors="0" timestamp="2026-12-22T00:25:14.035Z" hostname="ip-10-0-141-214" time="1.99">
+  <properties/>
+  <testcase name="typedNotFound" classname="com.example.ui.ScanScreenshotTest" time="0.095"/>
+  <testcase name="movedOffline" classname="com.example.ui.ScanScreenshotTest" time="0.091"/>
+  <testcase name="only a read tag on an Incoming unit offers Move to In stock" classname="com.example.ui.ScanScreenshotTest" time="0.047"/>
+  <testcase name="tagOnly" classname="com.example.ui.ScanScreenshotTest" time="0.099"/>
+  <testcase name="camera" classname="com.example.ui.ScanScreenshotTest" time="0.085"/>
+  <testcase name="differentTag" classname="com.example.ui.ScanScreenshotTest" time="0.061"/>
+  <testcase name="moving" classname="com.example.ui.ScanScreenshotTest" time="0.069"/>
+  <testcase name="typeIt" classname="com.example.ui.ScanScreenshotTest" time="0.074"/>
+  <testcase name="incomingFont2" classname="com.example.ui.ScanScreenshotTest" time="0.059"/>
+  <testcase name="permissionSettings" classname="com.example.ui.ScanScreenshotTest" time="0.049"/>
+  <testcase name="couldntStart" classname="com.example.ui.ScanScreenshotTest" time="0.045"/>
+  <testcase name="permission" classname="com.example.ui.ScanScreenshotTest" time="0.043"/>
+  <testcase name="vinNotFound" classname="com.example.ui.ScanScreenshotTest" time="0.06"/>
+  <testcase name="tagOutOfDate" classname="com.example.ui.ScanScreenshotTest" time="0.066"/>
+  <testcase name="typeWrongLength" classname="com.example.ui.ScanScreenshotTest" time="0.055"/>
+  <testcase name="hint" classname="com.example.ui.ScanScreenshotTest" time="0.05"/>
+  <testcase name="incoming" classname="com.example.ui.ScanScreenshotTest" time="0.06"/>
+  <testcase name="clash" classname="com.example.ui.ScanScreenshotTest" time="0.06"/>
+  <testcase name="found" classname="com.example.ui.ScanScreenshotTest" time="0.089"/>
+  <testcase name="moved" classname="com.example.ui.ScanScreenshotTest" time="0.061"/>
+  <testcase name="a maker barcode never offers Check in" classname="com.example.ui.ScanScreenshotTest" time="0.082"/>
+  <testcase name="lightOn" classname="com.example.ui.ScanScreenshotTest" time="0.061"/>
+  <testcase name="vinOffline" classname="com.example.ui.ScanScreenshotTest" time="0.05"/>
+  <testcase name="otherBarcode" classname="com.example.ui.ScanScreenshotTest" time="0.046"/>
+  <testcase name="vinNotFoundBadCheck" classname="com.example.ui.ScanScreenshotTest" time="0.059"/>
+  <testcase name="typedNotFoundOffline" classname="com.example.ui.ScanScreenshotTest" time="0.05"/>
+  <testcase name="typedIncoming" classname="com.example.ui.ScanScreenshotTest" time="0.056"/>
+  <testcase name="signInAgain" classname="com.example.ui.ScanScreenshotTest" time="0.049"/>
+  <testcase name="hintNoTorch" classname="com.example.ui.ScanScreenshotTest" time="0.047"/>
+  <testcase name="a typed lookup never offers Move to In stock" classname="com.example.ui.ScanScreenshotTest" time="0.036"/>
+  <testcase name="cards carry no names" classname="com.example.ui.ScanScreenshotTest" time="0.046"/>
+  <testcase name="incomingSmallPhone" classname="com.example.ui.ScanScreenshotTest" time="0.052"/>
+  <testcase name="typing is cleaned before it counts" classname="com.example.ui.ScanScreenshotTest" time="0.032"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

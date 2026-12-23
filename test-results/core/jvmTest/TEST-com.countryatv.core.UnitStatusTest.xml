@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="UnitStatusTest[jvm]" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-21T22:39:15.546Z" hostname="runnervmee2he" time="0.011">
+  <properties/>
+  <testcase name="only the allowed moves are allowed[jvm]" classname="com.countryatv.core.UnitStatusTest" time="0.01"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

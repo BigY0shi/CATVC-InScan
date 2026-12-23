@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.countryatv.server.ListPrivacyTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-21T22:39:35.387Z" hostname="runnervmee2he" time="0.354">
+  <properties/>
+  <testcase name="an Employee's unit list holds no employee ids, a manager's does, and one unit's page still names people" classname="com.countryatv.server.ListPrivacyTest" time="0.354"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

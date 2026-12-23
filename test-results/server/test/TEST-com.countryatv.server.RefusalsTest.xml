@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.countryatv.server.RefusalsTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-21T22:39:36.840Z" hostname="runnervmee2he" time="0.592">
+  <properties/>
+  <testcase name="requests nobody can be named for aren't recorded, and unreadable ones are" classname="com.countryatv.server.RefusalsTest" time="0.128"/>
+  <testcase name="a 403 and a 409 each leave their refusal row, while the refused change itself rolls back" classname="com.countryatv.server.RefusalsTest" time="0.124"/>
+  <testcase name="five wrong PINs leave five failures and a lockout, and tries while locked out or with an unknown name are recorded once" classname="com.countryatv.server.RefusalsTest" time="0.34"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

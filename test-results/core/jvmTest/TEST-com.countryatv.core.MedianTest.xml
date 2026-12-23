@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="MedianTest[jvm]" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-21T22:39:15.523Z" hostname="runnervmee2he" time="0.003">
+  <properties/>
+  <testcase name="no values have no median, never zero[jvm]" classname="com.countryatv.core.MedianTest" time="0.002"/>
+  <testcase name="an even count takes the mean of the two middle values, rounded down[jvm]" classname="com.countryatv.core.MedianTest" time="0.0"/>
+  <testcase name="an odd count takes the middle value, whatever the input order[jvm]" classname="com.countryatv.core.MedianTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

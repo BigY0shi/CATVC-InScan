@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.countryatv.server.SalesAgreementTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-21T22:39:42.799Z" hostname="runnervmee2he" time="1.282">
+  <properties/>
+  <testcase name="the endpoint serves the filled form and records it" classname="com.countryatv.server.SalesAgreementTest" time="0.961"/>
+  <testcase name="missing details leave their boxes blank" classname="com.countryatv.server.SalesAgreementTest" time="0.091"/>
+  <testcase name="signed-out phones and unknown units are refused" classname="com.countryatv.server.SalesAgreementTest" time="0.17"/>
+  <testcase name="the unit's details land in the right boxes" classname="com.countryatv.server.SalesAgreementTest" time="0.049"/>
+  <testcase name="unit types pick the form's type box" classname="com.countryatv.server.SalesAgreementTest" time="0.009"/>
+  <system-out><![CDATA[2026-12-21 22:39:43 INFO  o.a.p.p.f.FileSystemFontProvider - 53 new font files found, font cache will be re-built
+2026-12-21 22:39:43 INFO  o.a.p.p.f.FileSystemFontProvider - Building on-disk font cache, this may take a while
+2026-12-21 22:39:43 WARN  o.a.p.p.f.FileSystemFontProvider - Could not load font file '/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf': 'loca' table is mandatory
+2026-12-21 22:39:43 INFO  o.a.p.p.f.FileSystemFontProvider - Finished building on-disk font cache, found 53 fonts
+2026-12-21 22:39:43 WARN  o.a.p.p.PDAbstractContentStream - attempting to use font 'Helvetica' that isn't embedded
+2026-12-21 22:39:43 WARN  o.a.p.p.PDAbstractContentStream - attempting to use font 'Helvetica' that isn't embedded
+2026-12-21 22:39:43 WARN  o.a.p.p.PDAbstractContentStream - attempting to use font 'Helvetica' that isn't embedded
+2026-12-21 22:39:43 WARN  o.a.p.p.PDAbstractContentStream - attempting to use font 'Helvetica' that isn't embedded
+2026-12-21 22:39:43 WARN  o.a.p.p.PDAbstractContentStream - attempting to use font 'Helvetica' that isn't embedded
+2026-12-21 22:39:43 WARN  o.a.p.p.PDAbstractContentStream - attempting to use font 'Helvetica' that isn't embedded
+2026-12-21 22:39:43 WARN  o.a.p.p.PDAbstractContentStream - attempting to use font 'Helvetica' that isn't embedded
+2026-12-21 22:39:43 WARN  o.a.p.p.PDAbstractContentStream - attempting to use font 'Helvetica' that isn't embedded
+2026-12-21 22:39:43 WARN  o.a.p.p.PDAbstractContentStream - attempting to use font 'Helvetica' that isn't embedded
+2026-12-21 22:39:43 WARN  o.a.p.p.PDAbstractContentStream - attempting to use font 'Helvetica' that isn't embedded
+2026-12-21 22:39:43 WARN  o.a.p.p.PDAbstractContentStream - attempting to use font 'Helvetica' that isn't embedded
+2026-12-21 22:39:43 WARN  o.a.p.p.PDAbstractContentStream - attempting to use font 'Helvetica' that isn't embedded
+2026-12-21 22:39:43 WARN  o.a.p.p.PDAbstractContentStream - attempting to use font 'Helvetica' that isn't embedded
+2026-12-21 22:39:44 WARN  o.a.p.p.PDAbstractContentStream - attempting to use font 'Helvetica' that isn't embedded
+2026-12-21 22:39:44 WARN  o.a.p.p.PDAbstractContentStream - attempting to use font 'Helvetica' that isn't embedded
+2026-12-21 22:39:44 WARN  o.a.p.p.PDAbstractContentStream - attempting to use font 'Helvetica' that isn't embedded
+2026-12-21 22:39:44 WARN  o.a.p.p.PDAbstractContentStream - attempting to use font 'Helvetica' that isn't embedded
+2026-12-21 22:39:44 WARN  o.a.p.p.PDAbstractContentStream - attempting to use font 'Helvetica' that isn't embedded
+2026-12-21 22:39:44 WARN  o.a.p.p.PDAbstractContentStream - attempting to use font 'Helvetica' that isn't embedded
+2026-12-21 22:39:44 WARN  o.a.p.p.PDAbstractContentStream - attempting to use font 'Helvetica' that isn't embedded
+2026-12-21 22:39:44 WARN  o.a.p.p.PDAbstractContentStream - attempting to use font 'Helvetica' that isn't embedded
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

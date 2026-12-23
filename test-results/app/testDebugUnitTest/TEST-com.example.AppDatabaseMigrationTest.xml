@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.AppDatabaseMigrationTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-22T00:24:34.780Z" hostname="ip-10-0-141-214" time="6.431">
+  <properties/>
+  <testcase name="v2 to v3 keeps everything already on the phone and matches a fresh install" classname="com.example.AppDatabaseMigrationTest" time="3.744"/>
+  <testcase name="v3 to v4 keeps the phone's units and leaves when they went in stock empty until the shop system says" classname="com.example.AppDatabaseMigrationTest" time="0.081"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

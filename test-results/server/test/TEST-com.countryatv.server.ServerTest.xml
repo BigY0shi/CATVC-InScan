@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.countryatv.server.ServerTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-12-21T22:39:44.084Z" hostname="runnervmee2he" time="2.366">
+  <properties/>
+  <testcase name="a printed tag is recorded once, must point at its item, and its confirm-scan moves the item to In Stock once" classname="com.countryatv.server.ServerTest" time="0.151"/>
+  <testcase name="overlapping edits are flagged, kept in the audit log, and never silent" classname="com.countryatv.server.ServerTest" time="0.244"/>
+  <testcase name="scanning finds an item by our tag, by its id, or by VIN, and says which" classname="com.countryatv.server.ServerTest" time="0.123"/>
+  <testcase name="interim mark-sold works only from In Stock, is audited, and only the owner can undo it" classname="com.countryatv.server.ServerTest" time="0.236"/>
+  <testcase name="the same VIN can't be logged twice" classname="com.countryatv.server.ServerTest" time="0.122"/>
+  <testcase name="migrations run once and survive a restart without losing data" classname="com.countryatv.server.ServerTest" time="0.117"/>
+  <testcase name="retrying the same save is safe, reusing an id for something else is not" classname="com.countryatv.server.ServerTest" time="0.127"/>
+  <testcase name="the 8-character ID on a tag finds its item, and a clash is refused rather than guessed" classname="com.countryatv.server.ServerTest" time="0.12"/>
+  <testcase name="a database from before tags gains the tags table on start and keeps its items" classname="com.countryatv.server.ServerTest" time="0.019"/>
+  <testcase name="two phones logging at the same time never collide" classname="com.countryatv.server.ServerTest" time="0.273"/>
+  <testcase name="logging an item records who did it, and refuses missing details in plain words" classname="com.countryatv.server.ServerTest" time="0.127"/>
+  <testcase name="setup codes work once" classname="com.countryatv.server.ServerTest" time="0.011"/>
+  <testcase name="status changes follow the rules, and retiring needs the owner and a reason" classname="com.countryatv.server.ServerTest" time="0.236"/>
+  <testcase name="a VIN that fails the check needs the frame box ticked, and who ticked it is kept" classname="com.countryatv.server.ServerTest" time="0.138"/>
+  <testcase name="wrong PINs lock the employee and nothing works without signing in" classname="com.countryatv.server.ServerTest" time="0.322"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.countryatv.server.ShopCalendarTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-21T22:39:46.496Z" hostname="runnervmee2he" time="0.002">
+  <properties/>
+  <testcase name="the day the clocks go back is 25 hours and the day they go forward is 23" classname="com.countryatv.server.ShopCalendarTest" time="0.001"/>
+  <testcase name="today is the shop's date, not UTC's" classname="com.countryatv.server.ShopCalendarTest" time="0.0"/>
+  <testcase name="this week and last week follow the week start, including Sunday-start shops" classname="com.countryatv.server.ShopCalendarTest" time="0.0"/>
+  <testcase name="this month and the last 30 days count today" classname="com.countryatv.server.ShopCalendarTest" time="0.0"/>
+  <testcase name="charts bucket by range length, and day buckets carry the DST day's real length" classname="com.countryatv.server.ShopCalendarTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

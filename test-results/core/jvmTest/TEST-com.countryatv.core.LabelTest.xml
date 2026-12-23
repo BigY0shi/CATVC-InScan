@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="LabelTest[jvm]" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-21T22:39:15.140Z" hostname="runnervmee2he" time="0.378">
+  <properties/>
+  <testcase name="a fully filled-in tag fits 50 x 30 mm at 203 dpi and 36 mm tape at 180 dpi, not 24 mm tape[jvm]" classname="com.countryatv.core.LabelTest" time="0.325"/>
+  <testcase name="a label too small for a readable QR code is refused, not printed tiny[jvm]" classname="com.countryatv.core.LabelTest" time="0.01"/>
+  <testcase name="the words on the tag never include price or status[jvm]" classname="com.countryatv.core.LabelTest" time="0.007"/>
+  <testcase name="a drawn tag reads back as exactly the ID and details, with awkward characters intact[jvm]" classname="com.countryatv.core.LabelTest" time="0.032"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

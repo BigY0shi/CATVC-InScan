@@ -1,0 +1,33 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Calculating task graph as no cached configuration is available for tasks: :core:jvmTest :server:test
+> Task :server:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:jvmTestProcessResources NO-SOURCE
+> Task :core:processJvmTestResources SKIPPED
+> Task :core:jvmProcessResources NO-SOURCE
+> Task :core:processJvmMainResources SKIPPED
+> Task :server:processTestResources NO-SOURCE
+> Task :core:kmpPartiallyResolvedDependenciesChecker
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :server:processResources
+> Task :core:compileKotlinJvm FROM-CACHE
+> Task :core:compileJvmMainJava NO-SOURCE
+> Task :core:jvmMainClasses UP-TO-DATE
+> Task :core:jvmJar
+> Task :core:compileTestKotlinJvm FROM-CACHE
+> Task :core:compileJvmTestJava NO-SOURCE
+> Task :core:jvmTestClasses UP-TO-DATE
+> Task :core:jvmTest FROM-CACHE
+> Task :server:compileKotlin FROM-CACHE
+> Task :server:compileJava NO-SOURCE
+> Task :server:classes
+> Task :server:jar
+> Task :server:compileTestKotlin FROM-CACHE
+> Task :server:compileTestJava NO-SOURCE
+> Task :server:testClasses UP-TO-DATE
+> Task :server:test FROM-CACHE
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797992862166.json
+
+BUILD SUCCESSFUL in 14s
+10 actionable tasks: 4 executed, 6 from cache
+Configuration cache entry stored.

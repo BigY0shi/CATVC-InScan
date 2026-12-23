@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.ui.ReportsScreenshotTest" tests="21" skipped="0" failures="0" errors="0" timestamp="2026-12-22T00:25:12.173Z" hostname="ip-10-0-141-214" time="1.849">
+  <properties/>
+  <testcase name="historyEmpty" classname="com.example.ui.ReportsScreenshotTest" time="0.106"/>
+  <testcase name="historyOffline" classname="com.example.ui.ReportsScreenshotTest" time="0.082"/>
+  <testcase name="offline" classname="com.example.ui.ReportsScreenshotTest" time="0.085"/>
+  <testcase name="export" classname="com.example.ui.ReportsScreenshotTest" time="0.118"/>
+  <testcase name="people" classname="com.example.ui.ReportsScreenshotTest" time="0.075"/>
+  <testcase name="status" classname="com.example.ui.ReportsScreenshotTest" time="0.064"/>
+  <testcase name="list" classname="com.example.ui.ReportsScreenshotTest" time="0.072"/>
+  <testcase name="mine" classname="com.example.ui.ReportsScreenshotTest" time="0.125"/>
+  <testcase name="drill" classname="com.example.ui.ReportsScreenshotTest" time="0.165"/>
+  <testcase name="empty" classname="com.example.ui.ReportsScreenshotTest" time="0.073"/>
+  <testcase name="range" classname="com.example.ui.ReportsScreenshotTest" time="0.092"/>
+  <testcase name="reportRefused" classname="com.example.ui.ReportsScreenshotTest" time="0.056"/>
+  <testcase name="listLoading" classname="com.example.ui.ReportsScreenshotTest" time="0.085"/>
+  <testcase name="manager" classname="com.example.ui.ReportsScreenshotTest" time="0.105"/>
+  <testcase name="historyRefused" classname="com.example.ui.ReportsScreenshotTest" time="0.061"/>
+  <testcase name="needsFix" classname="com.example.ui.ReportsScreenshotTest" time="0.095"/>
+  <testcase name="mineEnd" classname="com.example.ui.ReportsScreenshotTest" time="0.106"/>
+  <testcase name="refetch" classname="com.example.ui.ReportsScreenshotTest" time="0.085"/>
+  <testcase name="refused" classname="com.example.ui.ReportsScreenshotTest" time="0.056"/>
+  <testcase name="checkinsTap" classname="com.example.ui.ReportsScreenshotTest" time="0.068"/>
+  <testcase name="checkins" classname="com.example.ui.ReportsScreenshotTest" time="0.061"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
