@@ -4,6 +4,18 @@ Project decisions and verification evidence, newest entry first. Nothing counts 
 
 ---
 
+## 2026-12-23: main (sales agreement) deployed to the shop server
+
+- **Owner:** "Can you please use /anthropic-skills:homelab-credentials and /anthropic-skills:proxmox-homelab to redeploy the server" (2026-12-22, his time). Read as: the InScan shop server, to the latest main.
+- **Installed:** the `inscan-server` artifact from CI run 50934279447 (main at `5de5822`), `inscan-server.zip` 34,419,599 bytes, sha256 `2c00daf9fe0680f871e3512169845e321b229bbd889e521f1b5083d8bab20478`, checked on the Proxmox host and in the container. CT 103 on node `home`, as before. It replaces the 2026-11-27 install (`4e11174`). No schema change: `Database.kt` is the same in both.
+- **Backup:** `sqlite3 .backup` with the server running, `/var/lib/inscan/before-update-2026-12-23-022519.db`; `integrity_check` ok, row counts matched the live file. A copy with the same sha256 is on the Desktop PC in `Country ATV/inscan-server-backups/`, outside the repo. No container snapshot this time.
+- **Checked after (02:25 UTC):** down about 1.2 seconds; health ok on the server and from a machine outside the tailnet through the public address; `/units/{id}/sales-agreement` answers 401 without a sign-in, where the old version answered 404; schema 9, `integrity_check` ok, row counts unchanged (2 people, 5 phones, 5 units, 36 audit rows); Funnel still on.
+- **Not checked:** a signed-in phone after the restart, and a sales agreement PDF opened from a real unit.
+- **How it was reached:** root SSH from the Desktop PC to the node. The secrets repo was not used: YoshI9's age key can't decrypt `agents/proxmox`, `agents/pve-cluster` or `agents/homelab-vms`.
+- **Rollback:** `systemctl stop inscan`, move `/opt/inscan-server` to `/opt/.exile/<date>/`, copy `/opt/.exile/2026-12-23-022519/inscan-server` back to `/opt/inscan-server`, `systemctl start inscan`. The database needs nothing.
+
+---
+
 ## 2026-12-21: "Print the sales agreement" on the unit screen
 
 - **Asked:** Yoshi: "Yes add it" (2026-12-21), to adding the sales agreement button now that PR 41 (server fill) and PR 40 (shared screens) are merged.
